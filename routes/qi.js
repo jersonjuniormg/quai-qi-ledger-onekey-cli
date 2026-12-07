@@ -78,7 +78,7 @@ const {
 
 function registerQiRoutes(app, ctx) {
     function getConfiguredQuaiAddrs() {
-        return [process.env.MAIN_ADDRESS, process.env.DERIVED_ADDRESS, process.env.VAULT_ADDRESS].filter(Boolean);
+        return [process.env.MAIN_ADDRESS, process.env.DERIVED_ADDRESS].filter(Boolean);
     }
 
     // 27. Qi Status + Cached Balances + Live Wrapped Qi (wQI)
@@ -124,8 +124,8 @@ function registerQiRoutes(app, ctx) {
 
             const [mainWqi, derivedWqi] = await Promise.all([
                 process.env.MAIN_ADDRESS ? getWrappedQiInfo(process.env.MAIN_ADDRESS, rpc) : Promise.resolve(null),
-                (process.env.DERIVED_ADDRESS || process.env.VAULT_ADDRESS)
-                    ? getWrappedQiInfo(process.env.DERIVED_ADDRESS || process.env.VAULT_ADDRESS, rpc)
+                process.env.DERIVED_ADDRESS
+                    ? getWrappedQiInfo(process.env.DERIVED_ADDRESS, rpc)
                     : Promise.resolve(null)
             ]);
 
@@ -427,7 +427,7 @@ function registerQiRoutes(app, ctx) {
 
             if (direction === 'quai-to-qi') {
                 const fromAddress = quaiSource === 'derived'
-                    ? (process.env.DERIVED_ADDRESS || process.env.VAULT_ADDRESS || process.env.MAIN_ADDRESS)
+                    ? (process.env.DERIVED_ADDRESS || process.env.MAIN_ADDRESS)
                     : (process.env.MAIN_ADDRESS || process.env.DERIVED_ADDRESS);
                 if (!fromAddress) {
                     return res.status(400).json({ error: 'Source QUAI address not found.', configured: false });

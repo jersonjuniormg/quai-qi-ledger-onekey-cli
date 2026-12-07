@@ -96,8 +96,17 @@
         };
     }
 
+    function isOneKeyOnlyMode() {
+        const ws = walletState();
+        return Boolean(ws.isHardware && !ws.isLedger);
+    }
+
     function switchLedger(ledger) {
-        qiState.activeLedger = ledger === 'qi' ? 'qi' : 'quai';
+        if (isOneKeyOnlyMode()) {
+            qiState.activeLedger = 'quai';
+        } else {
+            qiState.activeLedger = ledger === 'qi' ? 'qi' : 'quai';
+        }
         const quaiView = document.getElementById('quaiLedgerView');
         const qiView = document.getElementById('qiLedgerView');
         const btnQuai = document.getElementById('btnSwitchLedgerQuai');
@@ -116,6 +125,13 @@
     async function refreshQiStatus() {
         const ws = walletState();
         if (!ws.configured) return;
+        const switcherBar = document.querySelector('.ledger-switcher-bar');
+        if (isOneKeyOnlyMode()) {
+            switcherBar?.classList.add('hidden');
+            switchLedger('quai');
+            return;
+        }
+        switcherBar?.classList.remove('hidden');
         try {
             const [res, intRes] = await Promise.all([
                 fetch('/api/qi/status', { cache: 'no-store' }),
@@ -158,6 +174,12 @@
     }
 
     function renderQiDashboard() {
+        if (isOneKeyOnlyMode()) {
+            document.querySelector('.ledger-switcher-bar')?.classList.add('hidden');
+            document.getElementById('qiLedgerView')?.classList.add('hidden');
+            document.getElementById('quaiLedgerView')?.classList.remove('hidden');
+            return;
+        }
         const slot = getCurrentSlotData();
         const ws = walletState();
         const noNativeQi = qiState.mode === 'hardware-no-qi';

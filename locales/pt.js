@@ -159,8 +159,6 @@ module.exports = {
     resetWalletOpt: "Excluir / Resetar Carteira",
     backToMenuOpt: "← Voltar ao Menu Principal",
     exitOpt: "Sair",
-    vaultCliSendTitle: "Cofre OneKey — Assinatura via Web UI",
-    vaultCliSendMsg: "Esta carteira usa o Cofre Smart Contract OneKey (onekey-vault).\nSaques do Cofre exigem assinatura física (EIP-191) na sua OneKey Classic 1S.\nInicie a interface Web com 'npm run web' para assinar e enviar do Cofre.\n(Você pode continuar usando o CLI normalmente para consultar saldos ou enviar da carteira Relayer).",
     ledgerCliSendTitle: "Ledger Hardware Wallet — Assinatura Nativa (USB HID)",
     ledgerCliSendMsg: "Plugue sua Ledger Nano S Plus / Flex / Stax no USB, desbloqueie com o PIN correto e abra o app Quai.",
     restoreLedgerWallet: "🔐 Conectar Ledger (Nano S+ / Flex / Stax — USB HID Nativo 994')",

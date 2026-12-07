@@ -205,7 +205,6 @@
                         <button class="tab-btn" data-tab="restoreTab" data-i18n="tabRestore">Restaurar Carteira</button>
                         <button class="tab-btn tab-btn-ledger" data-tab="ledgerTab" data-i18n="tabLedger">🔐 Ledger (Nativo 994')</button>
                         <button class="tab-btn tab-btn-onekey" data-tab="onekeyTab" data-i18n="tabOneKey">🔌 OneKey Física (1S)</button>
-                        <button class="tab-btn tab-btn-vault" data-tab="vaultTab" data-i18n="tabVault">🛡️ Cofre OneKey (Enviar Hoje)</button>
                     </div>
 
                     <!-- TAB: CREATE -->
@@ -464,121 +463,6 @@
                         </div>
                     </div>
 
-                    <!-- TAB: ONEKEY SMART CONTRACT VAULT (SIGN & SEND TODAY!) -->
-                    <div id="vaultTab" class="tab-pane">
-                        <div class="vault-intro-box">
-                            <div class="onekey-badge-row">
-                                <span class="onekey-chip onekey-chip-emerald">ASSINA &amp; ENVIA HOJE</span>
-                                <span class="onekey-chip onekey-chip-cyan">ONEKEY CLASSIC 1S</span>
-                                <span class="onekey-chip">EIP-191 m/44'/60'/0'/0/0</span>
-                            </div>
-                            <p class="onekey-intro-desc" data-i18n="vaultSetupDesc">
-                                Crie ou restaure um Cofre Smart Contract na Quai Cyprus-1 controlado exclusivamente pela sua OneKey Classic 1S. Sua OneKey assina mensagens legíveis (endereço destino e valor no visor, sem Forbidden key path e sem TUBQ) e uma carteira Relayer local separada paga apenas o gás.
-                            </p>
-                        </div>
-
-                        <div class="form-group">
-                            <label data-i18n="vaultActionLabel">O que deseja fazer?</label>
-                            <div class="radio-pills">
-                                <label class="radio-pill">
-                                    <input type="radio" name="vaultSetupAction" value="create_vault" checked>
-                                    <span data-i18n="vaultActionCreate">🆕 Criar Novo Cofre</span>
-                                </label>
-                                <label class="radio-pill">
-                                    <input type="radio" name="vaultSetupAction" value="restore_vault">
-                                    <span data-i18n="vaultActionRestore">♻️ Restaurar Cofre Existente</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- STEP 1: READ ONEKEY OWNER ADDRESS (m/44'/60'/0'/0/0) -->
-                        <div class="vault-step-box">
-                            <h4 data-i18n="vaultStep1Title">1. Dono do Cofre (OneKey Classic 1S)</h4>
-                            <div class="form-group" style="margin-bottom: 10px;">
-                                <div class="radio-pills">
-                                    <label class="radio-pill">
-                                        <input type="radio" name="vaultOneKeyTransport" value="webusb" checked>
-                                        <span data-i18n="onekeyTransportWebUsb">🔌 USB Direto (WebUSB)</span>
-                                    </label>
-                                    <label class="radio-pill">
-                                        <input type="radio" name="vaultOneKeyTransport" value="ble">
-                                        <span data-i18n="onekeyTransportBle">📶 Bluetooth (BLE)</span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="onekey-checkbox-row" style="margin: 8px 0 12px 0;">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="vaultUsePassphraseCheck">
-                                    <span data-i18n="vaultUsePassphraseLabel">Usar carteira com Passphrase (25ª palavra) da OneKey como dono do Cofre</span>
-                                </label>
-                            </div>
-                            <button type="button" id="btnReadVaultOwner" class="btn btn-outline btn-block">
-                                <span class="btn-text" data-i18n="btnReadVaultOwner">🔌 Ler Endereço Dono na OneKey Classic 1S</span>
-                            </button>
-
-                            <div id="vaultOwnerLiveBanner" class="onekey-live-banner hidden">
-                                <span class="pulse-dot"></span>
-                                <span id="vaultOwnerLiveBannerText">Conectando à OneKey Classic 1S...</span>
-                            </div>
-                            <div id="vaultOwnerErrorBox" class="onekey-error-box hidden">
-                                <span class="alert-icon">❌</span>
-                                <div id="vaultOwnerErrorText"></div>
-                            </div>
-                            <div id="vaultOwnerDetectedBox" class="vault-owner-detected hidden">
-                                <span class="preview-label" data-i18n="vaultOwnerDetectedLabel">✅ Endereço Dono OneKey (m/44'/60'/0'/0/0):</span>
-                                <code id="vaultOwnerAddressDisplay" class="preview-addr">0x...</code>
-                                <small id="vaultOwnerMetaDisplay" class="preview-path"></small>
-                            </div>
-                        </div>
-
-                        <!-- OPTIONAL: EXISTING VAULT CONTRACT ADDRESS (when restoring) -->
-                        <div id="vaultExistingGroup" class="vault-step-box hidden">
-                            <h4 data-i18n="vaultExistingTitle">Endereço do Contrato Cofre Existente (Cyprus-1)</h4>
-                            <p class="field-hint" data-i18n="vaultExistingHint">Cole o endereço 0x00... do contrato QuaiOneKeyVault já implantado. Vamos verificar na blockchain que sua OneKey é o dono.</p>
-                            <input type="text" id="vaultExistingAddressInput" class="form-control" placeholder="0x00..." autocomplete="off" spellcheck="false">
-                        </div>
-
-                        <!-- STEP 2: DEDICATED GAS RELAYER WALLET -->
-                        <div class="vault-step-box">
-                            <h4 data-i18n="vaultStep2Title">2. Carteira Relayer (Somente Gás — Seed Separada)</h4>
-                            <div class="warning-alert" style="margin: 8px 0 12px 0;">
-                                <span class="alert-icon">🛡️</span>
-                                <div>
-                                    <strong data-i18n="vaultRelayerWarnTitle">NUNCA use a seed da sua OneKey aqui!</strong>
-                                    <p data-i18n="vaultRelayerWarnDesc">Esta carteira local guarda apenas um troco (ex.: 0,5 QUAI) para pagar taxas de gás na Quai Cyprus-1 e retransmitir suas assinaturas da OneKey.</p>
-                                </div>
-                            </div>
-                            <div class="radio-pills" style="margin-bottom: 12px;">
-                                <label class="radio-pill">
-                                    <input type="radio" name="vaultRelayerMode" value="create" checked>
-                                    <span data-i18n="vaultRelayerCreate">Gerar Nova Seed Relayer (12 palavras)</span>
-                                </label>
-                                <label class="radio-pill">
-                                    <input type="radio" name="vaultRelayerMode" value="restore">
-                                    <span data-i18n="vaultRelayerRestore">Importar Seed Relayer</span>
-                                </label>
-                            </div>
-                            <div id="vaultRelayerSeedGroup" class="form-group hidden">
-                                <label data-i18n="vaultRelayerSeedLabel">Seed da Carteira Relayer (12 ou 24 palavras):</label>
-                                <textarea id="vaultRelayerSeedInput" class="form-control" rows="2" placeholder="palavra1 palavra2 ..." data-i18n="placeholderSeed" autocomplete="off" spellcheck="false"></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label data-i18n="vaultRelayerPwdLabel">Senha local para criptografar a Carteira Relayer (mín. 6 caracteres):</label>
-                                <input type="password" id="vaultPasswordInput" class="form-control" placeholder="Senha forte da carteira" data-i18n="placeholderStrongPassword" autocomplete="new-password">
-                            </div>
-                            <div class="form-group" style="margin-bottom: 0;">
-                                <label data-i18n="confirmPasswordLabel">Confirme a Senha:</label>
-                                <input type="password" id="vaultPasswordConfirmInput" class="form-control" placeholder="Repita a senha" data-i18n="placeholderRepeatPassword">
-                            </div>
-                        </div>
-
-                        <div class="setup-actions" style="margin-top: 16px;">
-                            <button type="button" id="btnExecuteVaultSetup" class="btn btn-primary btn-glow btn-block">
-                                <span class="btn-text" data-i18n="btnFinishVaultSetup">🛡️ Concluir Configuração do Cofre OneKey</span>
-                            </button>
-                        </div>
-                    </div>
-
                     <!-- SOFTWARE-ONLY SETUP FIELDS -->
                     <div id="softwareSetupFields">
                         <!-- BIP-39 PASSPHRASE (25th word) -->
@@ -656,36 +540,6 @@
                     </div>
                 </div>
 
-                <!-- ONEKEY SMART CONTRACT VAULT BANNER (visible only in onekey-vault mode) -->
-                <div id="vaultDashboardBanner" class="onekey-dashboard-banner vault-dashboard-banner hud-box hidden">
-                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
-                    <div class="onekey-banner-left" style="flex: 1;">
-                        <div class="onekey-banner-title-row">
-                            <span class="onekey-chip onekey-chip-emerald">🛡️ COFRE ONEKEY ATIVO (ASSINA HOJE)</span>
-                            <span id="vaultBannerOwnerInfo" class="onekey-chip onekey-chip-cyan">Owner: 0x...</span>
-                        </div>
-                        <p id="vaultBannerDesc" class="onekey-banner-desc" data-i18n="vaultDashboardActiveNote">
-                            Sua OneKey Classic 1S controla o Cofre Smart Contract na Cyprus-1 via assinatura legível EIP-191 (m/44'/60'/0'/0/0). A Carteira Principal atua apenas como Relayer de gás.
-                        </p>
-
-                        <!-- Shown while Vault contract has NOT been deployed yet -->
-                        <div id="vaultPendingDeployBox" class="vault-pending-deploy hidden">
-                            <p class="field-hint" style="color: #ffd57a; margin-bottom: 10px;" data-i18n="vaultDeployInstruction">
-                                🚀 Passo final: envie um pequeno saldo de gás (ex.: 0,2 a 0,5 QUAI) para sua Carteira Relayer abaixo e clique em Implantar Cofre na Quai Cyprus-1 (ou vincule um Cofre existente).
-                            </p>
-                            <div class="vault-deploy-controls">
-                                <button type="button" id="btnDeployVault" class="btn btn-primary btn-glow btn-sm" data-i18n="btnDeployVault">
-                                    🚀 Implantar Cofre OneKey na Cyprus-1
-                                </button>
-                                <div class="input-with-button" style="flex: 1; min-width: 240px;">
-                                    <input type="text" id="vaultAttachAddressInput" class="form-control" placeholder="Ou cole endereço 0x00... de Cofre existente" data-i18n="placeholderAttachVault" spellcheck="false">
-                                    <button type="button" id="btnAttachVault" class="btn btn-secondary btn-sm" data-i18n="btnAttachVault">Vincular</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
                 <!-- LEDGER SWITCHER (PELAGUS STYLE: QUAI EVM vs Qi UTXO) -->
                 <div class="ledger-switcher-bar hud-box" role="tablist" aria-label="Quai / Qi Ledger">
                     <button type="button" id="btnSwitchLedgerQuai" class="ledger-switch-btn active" data-ledger="quai">
@@ -1315,13 +1169,6 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="onekey-checkbox-row" style="margin-top: 10px;">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="onekeyExperimentalSignCheck">
-                                <span data-i18n="onekeyExperimentalSignLabel">Testar / tentar assinatura experimental na OneKey Classic 1S (para firmware atualizado)</span>
-                            </label>
-                        </div>
-
                         <!-- Live Signing Status, Error & Diagnostic Log -->
                         <div id="onekeySendLiveBanner" class="onekey-live-banner hidden">
                             <span class="pulse-dot"></span>
@@ -1337,47 +1184,6 @@
                                 <button type="button" id="btnCopyOneKeySendLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
                             </div>
                             <pre id="onekeySendDiagLog" class="onekey-diag-log"></pre>
-                        </div>
-                    </div>
-
-                    <!-- OneKey Vault EIP-191 Signing Panel (visible when sending FROM OneKey Vault) -->
-                    <div id="vaultSendPanel" class="vault-send-panel hidden">
-                        <div class="vault-intro-box" style="margin-bottom: 10px;">
-                            <div class="onekey-badge-row">
-                                <span class="onekey-chip onekey-chip-emerald">🛡️ ASSINATURA ONEKEY CLASSIC 1S</span>
-                                <span class="onekey-chip">EIP-191 • GÁS PAGO PELO RELAYER</span>
-                            </div>
-                            <p class="onekey-intro-desc" data-i18n="vaultSendInfo">
-                                Ao enviar, conecte sua OneKey Classic 1S e confirme o texto com endereço de destino e valor no visor físico. A taxa de gás será paga pela Carteira Relayer (100% do saldo do Cofre pode ser enviado).
-                            </p>
-                        </div>
-                        <div class="form-group" style="margin-bottom: 10px;">
-                            <label data-i18n="onekeyTransportLabel">Modo de Conexão:</label>
-                            <div class="radio-pills">
-                                <label class="radio-pill">
-                                    <input type="radio" name="vaultSendTransport" value="webusb" checked>
-                                    <span data-i18n="onekeyTransportWebUsb">🔌 USB Direto (WebUSB)</span>
-                                </label>
-                                <label class="radio-pill">
-                                    <input type="radio" name="vaultSendTransport" value="ble">
-                                    <span data-i18n="onekeyTransportBle">📶 Bluetooth (BLE)</span>
-                                </label>
-                            </div>
-                        </div>
-                        <div id="vaultSendLiveBanner" class="onekey-live-banner hidden">
-                            <span class="pulse-dot"></span>
-                            <span id="vaultSendLiveBannerText">Conectando à OneKey Classic 1S...</span>
-                        </div>
-                        <div id="vaultSendErrorBox" class="onekey-error-box hidden">
-                            <span class="alert-icon">❌</span>
-                            <div id="vaultSendErrorText"></div>
-                        </div>
-                        <div id="vaultSendDiagWrapper" class="onekey-diag-wrapper hidden">
-                            <div class="onekey-diag-header">
-                                <span data-i18n="onekeyDiagTitle">Log de Conexão (USB / Bluetooth)</span>
-                                <button type="button" id="btnCopyVaultSendLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
-                            </div>
-                            <pre id="vaultSendDiagLog" class="onekey-diag-log"></pre>
                         </div>
                     </div>
 
@@ -2048,8 +1854,8 @@
     <script src="/qrcode.js"></script>
     <script src="/onekey-protocol.js?v=8"></script>
     <script src="/ledger-protocol.js?v=14"></script>
-    <script src="app.js?v=20"></script>
-    <script src="qi-ui.js?v=24"></script>
+    <script src="app.js?v=21"></script>
+    <script src="qi-ui.js?v=25"></script>
     <script src="santa-climber.js?v=15"></script>
 </body>
 </html>

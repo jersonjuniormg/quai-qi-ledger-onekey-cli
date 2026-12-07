@@ -16,7 +16,6 @@ const {
 const {
     isHardwareWallet,
     isLedgerWallet,
-    isOneKeyVaultWallet,
     getHardwareMetadata,
     loadWalletEnv,
     saveWalletEnv,
@@ -50,7 +49,6 @@ function registerWalletRoutes(app, ctx) {
         const walletType = isConfigured ? ctx.getWalletType(process.env) : null;
         const isOneKey = walletType === 'onekey';
         const isLedger = walletType === 'ledger';
-        const isVault = walletType === 'onekey-vault';
         const isHardware = isOneKey || isLedger;
         const session = ctx.getSession();
         const isUnlocked = isConfigured && !isHardware && session.decryptedPhrase !== null;
@@ -60,15 +58,14 @@ function registerWalletRoutes(app, ctx) {
             walletType,
             isHardware,
             isLedger,
-            isVault,
-            hardware: isConfigured && (isHardware || isVault) ? getHardwareMetadata(process.env) : null,
+            hardware: isConfigured && isHardware ? getHardwareMetadata(process.env) : null,
             isUnlocked,
             sessionExpired,
             sessionTimeoutMinutes: SESSION_TIMEOUT_MINUTES,
             sessionRemainingSeconds: isUnlocked ? ctx.getSessionRemainingSeconds() : 0,
             mainAddress: isConfigured ? (process.env.MAIN_ADDRESS || null) : null,
-            derivedAddress: isConfigured ? (process.env.DERIVED_ADDRESS || process.env.VAULT_ADDRESS || null) : null,
-            hasDerivedWallet: isConfigured && Boolean(process.env.DERIVED_ADDRESS || process.env.VAULT_ADDRESS),
+            derivedAddress: isConfigured ? (process.env.DERIVED_ADDRESS || null) : null,
+            hasDerivedWallet: isConfigured && Boolean(process.env.DERIVED_ADDRESS),
             hasBip39InSession: isUnlocked && session.bip39Passphrase !== null,
             cipherAlgo: isConfigured ? (isLedger ? 'hardware-ledger' : (isOneKey ? 'hardware-onekey' : (process.env.CIPHER_ALGO || 'aes-256-cbc'))) : null,
             zone: 'Cyprus1',
@@ -281,41 +278,9 @@ function registerWalletRoutes(app, ctx) {
             if (!ctx.requireConfiguredWallet(res)) return;
             const { source = 'main', toAddress, amount, gasLimit: customGasLimit, data = '0x' } = req.body || {};
 
-            const fromAddress = source === 'derived' ? (process.env.DERIVED_ADDRESS || process.env.VAULT_ADDRESS) : process.env.MAIN_ADDRESS;
+            const fromAddress = source === 'derived' ? process.env.DERIVED_ADDRESS : process.env.MAIN_ADDRESS;
             if (!fromAddress) {
                 return res.status(400).json({ error: 'Source wallet address not found.', configured: false });
-            }
-
-            if (isOneKeyVaultWallet(process.env) && source === 'derived') {
-                const rpc = createProvider();
-                const [vaultBalanceWei, relayerBalanceWei] = await Promise.all([
-                    rpc.getBalance(fromAddress),
-                    rpc.getBalance(process.env.MAIN_ADDRESS)
-                ]);
-                const feeData = await estimateTransferFee({
-                    from: process.env.MAIN_ADDRESS,
-                    to: fromAddress,
-                    valueWei: 0n,
-                    balanceWei: relayerBalanceWei,
-                    provider: rpc
-                });
-                const vaultGasLimit = 120000n;
-                const vaultRelayFeeWei = (vaultGasLimit * feeData.gasPrice * 115n) / 100n;
-                const vaultBalQuai = formatQuaiExact(vaultBalanceWei);
-                return res.json({
-                    source,
-                    fromAddress,
-                    balanceQuai: vaultBalQuai,
-                    balanceWei: vaultBalanceWei.toString(),
-                    gasLimit: vaultGasLimit.toString(),
-                    gasPriceWei: feeData.gasPrice.toString(),
-                    estimatedFeeQuai: formatQuaiExact(vaultRelayFeeWei),
-                    estimatedFeeWei: vaultRelayFeeWei.toString(),
-                    feePaidByRelayer: true,
-                    relayerBalanceQuai: formatQuaiExact(relayerBalanceWei),
-                    maxSendableQuai: vaultBalQuai,
-                    maxSendableWei: vaultBalanceWei.toString()
-                });
             }
 
             let valueWei = 0n;
@@ -404,13 +369,6 @@ function registerWalletRoutes(app, ctx) {
             }
 
             const { source, toAddress, amount, password, bip39Passphrase } = req.body || {};
-
-            if (isOneKeyVaultWallet(process.env) && source === 'derived') {
-                return res.status(400).json({
-                    error: 'Vault withdrawals must be signed on your OneKey Classic 1S via /api/vault/execute-transfer / Saques do Cofre OneKey precisam ser assinados na OneKey Classic 1S.',
-                    walletType: 'onekey-vault'
-                });
-            }
 
             if (!toAddress || !quais.isAddress(toAddress)) {
                 return res.status(400).json({ error: 'Invalid destination Quai address / Endereço Quai inválido.' });

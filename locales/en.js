@@ -159,8 +159,6 @@ module.exports = {
     resetWalletOpt: "Delete / Reset Wallet",
     backToMenuOpt: "← Back to Main Menu",
     exitOpt: "Exit",
-    vaultCliSendTitle: "OneKey Smart Vault — Sign via Web UI",
-    vaultCliSendMsg: "This wallet uses the OneKey Smart Contract Vault (onekey-vault).\nVault withdrawals require physical EIP-191 approval on your OneKey Classic 1S.\nStart the Web UI with 'npm run web' to sign and send from the Vault.\n(You can still use the CLI to check balances or send from the Gas Relayer wallet).",
     ledgerCliSendTitle: "Ledger Hardware Wallet — Native Signing (USB HID)",
     ledgerCliSendMsg: "Plug in your Ledger Nano S Plus / Flex / Stax over USB, unlock with the right PIN, and open the Quai app.",
     restoreLedgerWallet: "🔐 Connect Ledger (Nano S+ / Flex / Stax — Native USB HID 994')",

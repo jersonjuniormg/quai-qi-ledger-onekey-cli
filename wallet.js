@@ -4,7 +4,7 @@ const path = require('path');
 const quais = require('quais');
 const { SESSION_TIMEOUT_MS, TX_WAIT_TIMEOUT_MS } = require('./core/config');
 const { decryptSeedPhrase } = require('./core/crypto');
-const { removeWalletEnv, isHardwareWallet, isLedgerWallet, isOneKeyVaultWallet, getHardwareMetadata, saveLedgerWalletEnv } = require('./core/storage');
+const { removeWalletEnv, isHardwareWallet, isLedgerWallet, getHardwareMetadata, saveLedgerWalletEnv } = require('./core/storage');
 const {
     QUAI_CHAIN_ID,
     formatQuaiExact,
@@ -222,7 +222,7 @@ async function checkBalance({ ora, chalk, boxen, strings }) {
                     ? `${strings.balanceSummary} [Ledger]`
                     : (isHardwareWallet()
                         ? `${strings.balanceSummary} [OneKey Classic 1S]`
-                        : (isOneKeyVaultWallet() ? `${strings.balanceSummary} [OneKey Smart Vault]` : strings.balanceSummary)),
+                        : strings.balanceSummary),
                 padding: 1,
                 margin: 1,
                 borderStyle: 'round',
@@ -670,19 +670,6 @@ async function sendTransactionFlow(modules, { source, presetDestination = null }
         ));
         return;
     }
-    if (isOneKeyVaultWallet() && source === 'derived') {
-        console.log(boxen(
-            chalk.yellow(strings.vaultCliSendMsg),
-            {
-                title: strings.vaultCliSendTitle,
-                padding: 1,
-                margin: 1,
-                borderStyle: 'round',
-                borderColor: 'yellow'
-            }
-        ));
-        return;
-    }
     let spinner;
     try {
         const phrase = await getDecryptedSeedPhrase(modules);
@@ -991,7 +978,7 @@ async function resetWallet({ inquirer, chalk, strings }) {
 // ==========================================
 async function resolveCliQiWallet(modules) {
     const { inquirer, chalk, strings } = modules;
-    const isHw = isHardwareWallet() || isOneKeyVaultWallet();
+    const isHw = isHardwareWallet();
 
     if (isHw) {
         if (!hasCompanionQiWallet()) {
@@ -1337,7 +1324,7 @@ async function signLedgerQiTxCli(modules, {
 
 async function openQiMenu(modules) {
     const { inquirer, ora, chalk, boxen, strings } = modules;
-    const isHw = isHardwareWallet() || isOneKeyVaultWallet();
+    const isHw = isHardwareWallet();
 
     while (true) {
         const isLedger = isLedgerWallet();

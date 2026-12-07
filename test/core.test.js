@@ -29,7 +29,6 @@ const { generateMatrix, renderAscii } = require('../core/qrcode');
 const OneKeyProtocol = require('../core/onekey-protocol');
 const LedgerProtocol = require('../core/ledger-protocol');
 const { selectLedgerHidDevice, LedgerNodeHIDTransport } = require('../core/ledger-node-hid');
-const VaultCore = require('../core/vault');
 
 test('validatePasswordStrength enforces non-empty and minimum length', () => {
     assert.equal(validatePasswordStrength('').valid, false);
@@ -599,20 +598,6 @@ test('encodeEthereumSignTx encodes field 11 string to, explicit nonce/value, cha
     assert.ok(legacyHex.includes(toAddr.slice(2).toLowerCase()), 'Legacy fallback should encode 20-byte binary to in field 5');
 });
 
-test('QuaiOneKeyVault compiled artifact targets London EVM with valid ABI, bytecode, and CIDv0 ipfsHash', () => {
-    const artifact = VaultCore.getVaultArtifact();
-    assert.equal(artifact.contractName, 'QuaiOneKeyVault');
-    assert.equal(artifact.evmVersion, 'london');
-    assert.ok(Array.isArray(artifact.abi) && artifact.abi.length >= 6);
-    assert.ok(typeof artifact.bytecode === 'string' && artifact.bytecode.startsWith('0x') && artifact.bytecode.length > 200);
-    assert.ok(typeof artifact.ipfsHash === 'string' && artifact.ipfsHash.length === 46 && artifact.ipfsHash.startsWith('Qm'));
-    const fnNames = artifact.abi.filter(x => x.type === 'function').map(x => x.name);
-    assert.ok(fnNames.includes('owner'));
-    assert.ok(fnNames.includes('nonce'));
-    assert.ok(fnNames.includes('executeTransfer'));
-    assert.ok(fnNames.includes('buildTransferMessage'));
-});
-
 test('OneKey Ethereum personal_sign codecs encode/decode cleanly and normalize v', () => {
     const msg = OneKeyProtocol.buildQuaiVaultTransferMessage({
         chainId: 9,
@@ -656,123 +641,6 @@ test('OneKey Ethereum personal_sign codecs encode/decode cleanly and normalize v
     assert.equal(decodedSig.r.length, 66);
     assert.equal(decodedSig.s.length, 66);
     assert.equal(decodedSig.signatureHex.length, 132);
-});
-
-test('Vault EIP-191 personal_sign verification succeeds for owner and rejects wrong signer or tampered params', async () => {
-    const ownerWallet = new quais.Wallet('0x' + crypto.randomBytes(32).toString('hex'));
-    const attackerWallet = new quais.Wallet('0x' + crypto.randomBytes(32).toString('hex'));
-    const params = {
-        chainId: 9,
-        vaultAddress: '0x0011223344556677889900112233445566778899',
-        toAddress: '0x003d09d08Fd59241EB1C9EA4F450A1dD11a0adf1',
-        amountWei: 2500000000000000000n,
-        nonce: 3n,
-        deadline: 1899999999n
-    };
-    const message = VaultCore.buildVaultTransferMessage(params);
-    const signatureHex = await ownerWallet.signMessage(message);
-
-    const ok = VaultCore.verifyVaultSignatureLocally({
-        message,
-        signatureHex,
-        expectedOwner: ownerWallet.address
-    });
-    assert.equal(ok.valid, true);
-    assert.equal(ok.recovered.toLowerCase(), ownerWallet.address.toLowerCase());
-
-    // Wrong expected owner must fail
-    const wrongOwner = VaultCore.verifyVaultSignatureLocally({
-        message,
-        signatureHex,
-        expectedOwner: attackerWallet.address
-    });
-    assert.equal(wrongOwner.valid, false);
-
-    // Tampered amount must fail
-    const tamperedMsg = VaultCore.buildVaultTransferMessage({ ...params, amountWei: 9999999999999999999n });
-    const tamperedCheck = VaultCore.verifyVaultSignatureLocally({
-        message: tamperedMsg,
-        signatureHex,
-        expectedOwner: ownerWallet.address
-    });
-    assert.equal(tamperedCheck.valid, false);
-});
-
-test('createRelayerSigner produces a quais.Wallet matching QuaiHDWallet Cyprus-1 main address', async () => {
-    const phrase = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
-    const expected = quais.QuaiHDWallet.fromMnemonic(quais.Mnemonic.fromPhrase(phrase)).getNextAddressSync(0, quais.Zone.Cyprus1);
-    const { signer, address } = await VaultCore.createRelayerSigner(phrase, {});
-    assert.ok(signer instanceof quais.Wallet);
-    assert.equal(address, expected.address);
-    assert.equal(signer.address, expected.address);
-});
-
-test('storage saveOneKeyVaultWalletEnv / loadWalletEnv persists Relayer + OneKey Owner + optional Vault address', () => {
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quai-vault-test-'));
-    const prevDir = process.env.WALLET_DATA_DIR;
-    try {
-        process.env.WALLET_DATA_DIR = tmpDir;
-        delete require.cache[require.resolve('../core/config')];
-        delete require.cache[require.resolve('../core/storage')];
-        const storage = require('../core/storage');
-
-        // 1. Pre-deploy (vaultAddress not deployed yet)
-        storage.saveOneKeyVaultWalletEnv({
-            encryptedSeed: 'abc123',
-            salt: '00'.repeat(16),
-            iv: '11'.repeat(12),
-            cipherAlgo: 'aes-256-gcm',
-            authTag: '22'.repeat(16),
-            relayerAddress: '0x0040B9F32C399e9a867A54DD68E578C469536cD4',
-            vaultAddress: '',
-            vaultOwnerEth: '0xAbCdEf0123456789aBcDeF0123456789AbCdEf01',
-            vaultOwnerPath: "m/44'/60'/0'/0/0",
-            vaultUsePassphrase: true,
-            model: 'Classic 1S',
-            label: 'Meu 1S',
-            firmwareVersion: '3.10.0'
-        });
-
-        assert.equal(storage.loadWalletEnv(), true);
-        assert.equal(storage.isOneKeyVaultWallet(), true);
-        assert.equal(storage.isHardwareWallet(), false);
-        assert.equal(process.env.MAIN_ADDRESS, '0x0040B9F32C399e9a867A54DD68E578C469536cD4');
-        assert.equal(process.env.DERIVED_ADDRESS, undefined);
-        const hwPre = storage.getHardwareMetadata();
-        assert.equal(hwPre.vaultOwnerEth, '0xAbCdEf0123456789aBcDeF0123456789AbCdEf01');
-        assert.equal(hwPre.vaultUsePassphrase, true);
-        assert.equal(hwPre.vaultAddress, null);
-        assert.equal(hwPre.vaultDeployed, false);
-
-        // 2. Post-deploy / attach existing vault
-        storage.saveOneKeyVaultWalletEnv({
-            encryptedSeed: 'abc123',
-            salt: '00'.repeat(16),
-            iv: '11'.repeat(12),
-            cipherAlgo: 'aes-256-gcm',
-            authTag: '22'.repeat(16),
-            relayerAddress: '0x0040B9F32C399e9a867A54DD68E578C469536cD4',
-            vaultAddress: '0x0011223344556677889900112233445566778899',
-            vaultOwnerEth: '0xAbCdEf0123456789aBcDeF0123456789AbCdEf01',
-            vaultOwnerPath: "m/44'/60'/0'/0/0",
-            vaultUsePassphrase: true,
-            model: 'Classic 1S',
-            label: 'Meu 1S',
-            firmwareVersion: '3.10.0'
-        });
-
-        assert.equal(storage.loadWalletEnv(), true);
-        assert.equal(process.env.DERIVED_ADDRESS, '0x0011223344556677889900112233445566778899');
-        assert.equal(storage.getHardwareMetadata().vaultAddress, '0x0011223344556677889900112233445566778899');
-        assert.equal(storage.getHardwareMetadata().vaultDeployed, true);
-
-        storage.removeWalletEnv();
-        assert.equal(storage.loadWalletEnv(), false);
-    } finally {
-        if (prevDir === undefined) delete process.env.WALLET_DATA_DIR;
-        else process.env.WALLET_DATA_DIR = prevDir;
-        fs.rmSync(tmpDir, { recursive: true, force: true });
-    }
 });
 
 test('LedgerProtocol pure-JS SHA-256, HMAC-SHA256, and AES-128-CBC match Node crypto bit-for-bit', () => {

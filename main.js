@@ -111,6 +111,7 @@ async function showMainMenu(modules) {
         }
         console.log(chalk.dim(`      RPC: ${RPC_URL} | Auto-lock: ${SESSION_TIMEOUT_MINUTES}m`));
 
+        const isOneKeyOnly = isHardwareWallet() && !isLedgerWallet();
         const menuLines = [
             ` 1. ${strings.checkBalanceOpt}`,
             ` 2. ${strings.receiveOpt}`,
@@ -122,8 +123,7 @@ async function showMainMenu(modules) {
             ` 6. ${strings.listReceivedOpt}`,
             ` 7. ${strings.listSentOpt}`,
             ``,
-            ` 8. ${chalk.green.bold(strings.qiMenuOpt)}`,
-            ``,
+            ...(isOneKeyOnly ? [] : [` 8. ${chalk.green.bold(strings.qiMenuOpt)}`, ``]),
             ` 9. ${chalk.cyan(strings.revealSeedOpt)}`,
             `10. ${chalk.yellow(strings.lockWalletOpt)}`,
             `11. ${chalk.red(strings.resetWalletOpt)}`,
@@ -189,6 +189,10 @@ async function showMainMenu(modules) {
                 await pressEnterToContinue(modules);
                 break;
             case '8':
+                if (isOneKeyOnly) {
+                    console.log(chalk.yellow(strings.invalidOption));
+                    break;
+                }
                 await wallet.openQiMenu(modules);
                 break;
             case '9':

@@ -184,44 +184,11 @@ const i18nData = {
         btnSkipPassphrase: "Pular (Só Principal)",
         btnSendPassToOneKey: "Enviar p/ OneKey ➔",
         onekeyStatusBadge: "OneKey 1S",
-        onekeyBtnAwaitFirmware: "⚠️ Aguardando Firmware OneKey (Chain ID 9)",
-        onekeyBtnSignExperimental: "🔌 Tentar Assinar na OneKey 1S",
+        onekeyBtnSignExperimental: "🔌 Conectar OneKey 1S e Assinar",
         onekeyConnectedToast: "Endereços Quai lidos da OneKey Classic 1S! Confira e salve.",
         onekeySavedToast: "Carteira física OneKey Classic 1S restaurada com sucesso!",
         onekeyDerivedUpdatedToast: "Endereço com Passphrase (25ª palavra) vinculado com sucesso!",
         onekeyConfirmResetMsg: "Tem certeza que deseja desconectar/remover a carteira OneKey desta interface? Seus fundos e chaves continuam 100% seguros dentro da sua OneKey Classic 1S.",
-        // OneKey Smart Contract Vault (PT)
-        tabVault: "🛡️ Cofre OneKey (Enviar Hoje)",
-        vaultSetupDesc: "Crie ou restaure um Cofre Smart Contract na Quai Cyprus-1 controlado exclusivamente pela sua OneKey Classic 1S. Sua OneKey assina mensagens legíveis (endereço destino e valor no visor, sem Forbidden key path e sem TUBQ) e uma carteira Relayer local separada paga apenas o gás.",
-        vaultActionLabel: "O que deseja fazer?",
-        vaultActionCreate: "🆕 Criar Novo Cofre",
-        vaultActionRestore: "♻️ Restaurar Cofre Existente",
-        vaultStep1Title: "1. Dono do Cofre (OneKey Classic 1S)",
-        vaultUsePassphraseLabel: "Usar carteira com Passphrase (25ª palavra) da OneKey como dono do Cofre",
-        btnReadVaultOwner: "🔌 Ler Endereço Dono na OneKey Classic 1S",
-        vaultOwnerDetectedLabel: "✅ Endereço Dono OneKey (m/44'/60'/0'/0/0):",
-        vaultExistingTitle: "Endereço do Contrato Cofre Existente (Cyprus-1)",
-        vaultExistingHint: "Cole o endereço 0x00... do contrato QuaiOneKeyVault já implantado. Vamos verificar na blockchain que sua OneKey é o dono.",
-        vaultStep2Title: "2. Carteira Relayer (Somente Gás — Seed Separada)",
-        vaultRelayerWarnTitle: "NUNCA use a seed da sua OneKey aqui!",
-        vaultRelayerWarnDesc: "Esta carteira local guarda apenas um troco (ex.: 0,5 QUAI) para pagar taxas de gás na Quai Cyprus-1 e retransmitir suas assinaturas da OneKey.",
-        vaultRelayerCreate: "Gerar Nova Seed Relayer (12 palavras)",
-        vaultRelayerRestore: "Importar Seed Relayer",
-        vaultRelayerSeedLabel: "Seed da Carteira Relayer (12 ou 24 palavras):",
-        vaultRelayerPwdLabel: "Senha local para criptografar a Carteira Relayer (mín. 6 caracteres):",
-        btnFinishVaultSetup: "🛡️ Concluir Configuração do Cofre OneKey",
-        vaultDashboardActiveNote: "Sua OneKey Classic 1S controla o Cofre Smart Contract na Cyprus-1 via assinatura legível EIP-191 (m/44'/60'/0'/0/0). A Carteira Principal atua apenas como Relayer de gás.",
-        vaultDeployInstruction: "🚀 Passo final: envie um pequeno saldo de gás (ex.: 0,2 a 0,5 QUAI) para sua Carteira Relayer abaixo e clique em Implantar Cofre na Quai Cyprus-1 (ou vincule um Cofre existente).",
-        btnDeployVault: "🚀 Implantar Cofre OneKey na Cyprus-1",
-        placeholderAttachVault: "Ou cole endereço 0x00... de Cofre existente",
-        btnAttachVault: "Vincular",
-        vaultSendInfo: "Ao enviar, conecte sua OneKey Classic 1S e confirme o texto com endereço de destino e valor no visor físico. A taxa de gás será paga pela Carteira Relayer (100% do saldo do Cofre pode ser enviado).",
-        vaultMainBadge: "⛽ Carteira Relayer (Gás - Main)",
-        vaultDerivedBadge: "🛡️ Cofre OneKey Classic 1S (Contrato)",
-        vaultBtnSignAndSend: "🔐 Assinar na OneKey 1S e Enviar",
-        vaultSetupSuccessToast: "Cofre OneKey configurado com sucesso!",
-        vaultDeployedToast: "Cofre OneKey implantado na Quai Cyprus-1 com sucesso!",
-        vaultAttachedToast: "Cofre OneKey existente vinculado e verificado na blockchain!",
         // Ledger Native Hardware Wallet (PT)
         tabLedger: "🔐 Ledger (Nativo 994')",
         ledgerSetupDesc: "Conecte sua Ledger via USB (WebHID) para instalar o aplicativo oficial beta da Quai Network (via JS SCP), restaurar seus endereços nativos m/44'/994'/0'/0/X (Principal e Passphrase) e assinar transações Quai diretamente nos botões da Ledger sem expor sua seed.",
@@ -533,44 +500,11 @@ const i18nData = {
         btnSkipPassphrase: "Skip (Main Only)",
         btnSendPassToOneKey: "Send to OneKey ➔",
         onekeyStatusBadge: "OneKey 1S",
-        onekeyBtnAwaitFirmware: "⚠️ Awaiting OneKey Firmware (Chain ID 9)",
-        onekeyBtnSignExperimental: "🔌 Attempt Sign on OneKey 1S",
+        onekeyBtnSignExperimental: "🔌 Connect OneKey 1S & Sign",
         onekeyConnectedToast: "Quai addresses read from OneKey Classic 1S! Review and save.",
         onekeySavedToast: "OneKey Classic 1S hardware wallet restored successfully!",
         onekeyDerivedUpdatedToast: "Passphrase (25th word) address linked successfully!",
         onekeyConfirmResetMsg: "Are you sure you want to disconnect/remove the OneKey wallet from this interface? Your funds and keys remain 100% safe inside your OneKey Classic 1S.",
-        // OneKey Smart Contract Vault (EN)
-        tabVault: "🛡️ OneKey Vault (Send Today)",
-        vaultSetupDesc: "Create or restore a Quai Cyprus-1 Smart Contract Vault controlled exclusively by your OneKey Classic 1S. Your OneKey signs clear-text EIP-191 messages (destination address and amount shown on screen, no Forbidden key path and no TUBQ) while a separate local Relayer wallet pays gas.",
-        vaultActionLabel: "What would you like to do?",
-        vaultActionCreate: "🆕 Create New Vault",
-        vaultActionRestore: "♻️ Restore Existing Vault",
-        vaultStep1Title: "1. Vault Owner (OneKey Classic 1S)",
-        vaultUsePassphraseLabel: "Use OneKey Passphrase wallet (25th word) as Vault owner",
-        btnReadVaultOwner: "🔌 Read Owner Address from OneKey Classic 1S",
-        vaultOwnerDetectedLabel: "✅ OneKey Owner Address (m/44'/60'/0'/0/0):",
-        vaultExistingTitle: "Existing Vault Contract Address (Cyprus-1)",
-        vaultExistingHint: "Paste the 0x00... address of your deployed QuaiOneKeyVault contract. We will verify on-chain that your OneKey is the owner.",
-        vaultStep2Title: "2. Relayer Wallet (Gas Only — Separate Seed)",
-        vaultRelayerWarnTitle: "NEVER enter your OneKey seed phrase here!",
-        vaultRelayerWarnDesc: "This local wallet holds only small change (e.g. 0.5 QUAI) to pay Quai Cyprus-1 gas fees and relay your OneKey signatures.",
-        vaultRelayerCreate: "Generate New Relayer Seed (12 words)",
-        vaultRelayerRestore: "Import Relayer Seed",
-        vaultRelayerSeedLabel: "Relayer Wallet Seed Phrase (12 or 24 words):",
-        vaultRelayerPwdLabel: "Local password to encrypt the Relayer Wallet (min. 6 chars):",
-        btnFinishVaultSetup: "🛡️ Complete OneKey Vault Setup",
-        vaultDashboardActiveNote: "Your OneKey Classic 1S controls the Cyprus-1 Smart Contract Vault via clear-text EIP-191 signatures (m/44'/60'/0'/0/0). The Main Wallet acts solely as a gas Relayer.",
-        vaultDeployInstruction: "🚀 Final step: send a small gas balance (e.g. 0.2 to 0.5 QUAI) to your Relayer Wallet below and click Deploy Vault on Quai Cyprus-1 (or attach an existing Vault).",
-        btnDeployVault: "🚀 Deploy OneKey Vault on Cyprus-1",
-        placeholderAttachVault: "Or paste existing Vault address 0x00...",
-        btnAttachVault: "Attach",
-        vaultSendInfo: "When sending, connect your OneKey Classic 1S and confirm the destination address and amount on its physical screen. Gas is paid by the Relayer Wallet (100% of Vault balance is sendable).",
-        vaultMainBadge: "⛽ Relayer Wallet (Gas - Main)",
-        vaultDerivedBadge: "🛡️ OneKey Classic 1S Vault (Contract)",
-        vaultBtnSignAndSend: "🔐 Sign on OneKey 1S & Send",
-        vaultSetupSuccessToast: "OneKey Vault configured successfully!",
-        vaultDeployedToast: "OneKey Vault deployed on Quai Cyprus-1 successfully!",
-        vaultAttachedToast: "Existing OneKey Vault verified on-chain and attached!",
         // Ledger Native Hardware Wallet (EN)
         tabLedger: "🔐 Ledger (Native 994')",
         ledgerSetupDesc: "Connect your Ledger over USB (WebHID) to install the beta Quai Network app (via JS SCP), restore your native m/44'/994'/0'/0/X addresses (Main and Passphrase), and sign Quai transactions directly on Ledger physical buttons without exposing your seed.",
@@ -709,10 +643,9 @@ let currentLang = localStorage.getItem('quai_wallet_lang') || 'pt';
 // Application State
 const state = {
     configured: false,
-    walletType: 'software', // 'software' | 'onekey' | 'ledger' | 'onekey-vault'
+    walletType: 'software', // 'software' | 'onekey' | 'ledger'
     isHardware: false,
     isLedger: false,
-    isVault: false,
     hardware: null,
     isUnlocked: false,
     mainAddress: null,
@@ -729,7 +662,6 @@ const state = {
     cipherAlgo: 'aes-256-gcm',
     feeEstimate: null,
     onekeyPendingSetup: null,
-    vaultPendingOwner: null,
     ledgerPendingSetup: null,
     quaiPrice: null
 };
@@ -856,15 +788,9 @@ function applyTranslations() {
     updateQuaiPriceUi();
     const txSourceIndicator = document.getElementById('txSourceIndicator');
     if (txSourceIndicator) {
-        if (state.isVault) {
-            txSourceIndicator.textContent = state.currentTxTarget === 'main'
-                ? t('vaultMainBadge')
-                : t('vaultDerivedBadge');
-        } else {
-            txSourceIndicator.textContent = state.currentTxTarget === 'main'
-                ? t('mainWalletBadge')
-                : t('derivedWalletBadge');
-        }
+        txSourceIndicator.textContent = state.currentTxTarget === 'main'
+            ? t('mainWalletBadge')
+            : t('derivedWalletBadge');
     }
     if (state.configured) {
         updateDashboardData();
@@ -933,7 +859,6 @@ function handleWalletNotConfigured() {
     state.walletType = 'software';
     state.isHardware = false;
     state.isLedger = false;
-    state.isVault = false;
     state.hardware = null;
     state.isUnlocked = false;
     state.mainAddress = null;
@@ -955,7 +880,6 @@ async function checkWalletStatus() {
         state.walletType = data.walletType || 'software';
         state.isLedger = Boolean(data.isLedger || data.walletType === 'ledger');
         state.isHardware = Boolean(data.isHardware || data.walletType === 'onekey' || state.isLedger);
-        state.isVault = Boolean(data.isVault || data.walletType === 'onekey-vault');
         state.hardware = data.hardware || null;
         state.isUnlocked = data.isUnlocked;
         state.mainAddress = data.mainAddress;
@@ -1019,10 +943,10 @@ function updateSettingsInfo() {
     const onekeyGroup = document.getElementById('onekeySettingsGroup');
     const softBackupGroup = document.getElementById('softwareBackupSeedGroup');
     const syncPassBtn = document.getElementById('btnSettingsSyncOneKeyPassphrase');
-    if (state.isHardware || state.isVault) {
+    if (state.isHardware) {
         onekeyGroup?.classList.remove('hidden');
-        softBackupGroup?.classList.toggle('hidden', state.isHardware);
-        if (syncPassBtn) syncPassBtn.classList.toggle('hidden', state.isVault);
+        softBackupGroup?.classList.add('hidden');
+        if (syncPassBtn) syncPassBtn.classList.remove('hidden');
         const hw = state.hardware || {};
         const devEl = document.getElementById('settingsHwDevice');
         const fwEl = document.getElementById('settingsHwFw');
@@ -1034,16 +958,11 @@ function updateSettingsInfo() {
                 : `${hw.label || 'OneKey Classic 1S'} (${hw.model || 'Classic 1S'})`;
         }
         if (fwEl) fwEl.textContent = hw.firmwareVersion || (state.isLedger ? 'Quai App (WebHID)' : '-');
-        if (state.isVault) {
-            if (mainPathEl) mainPathEl.textContent = `Owner: ${hw.vaultOwnerEth || '-'} (${hw.vaultOwnerPath || "m/44'/60'/0'/0/0"})`;
-            if (derivedPathEl) derivedPathEl.textContent = hw.vaultAddress || (currentLang === 'pt' ? 'Aguardando deploy na Cyprus-1' : 'Awaiting deploy on Cyprus-1');
-        } else {
-            if (mainPathEl) mainPathEl.textContent = hw.mainDerivationPath || "m/44'/994'/0'/0/0";
-            if (derivedPathEl) derivedPathEl.textContent = hw.derivedDerivationPath || (currentLang === 'pt' ? 'Não vinculada' : 'Not linked');
-        }
+        if (mainPathEl) mainPathEl.textContent = hw.mainDerivationPath || "m/44'/994'/0'/0/0";
+        if (derivedPathEl) derivedPathEl.textContent = hw.derivedDerivationPath || (currentLang === 'pt' ? 'Não vinculada' : 'Not linked');
         if (syncPassBtn && state.isLedger) {
             syncPassBtn.textContent = t('btnLinkLedgerPassphrase');
-        } else if (syncPassBtn && !state.isVault) {
+        } else if (syncPassBtn) {
             syncPassBtn.textContent = t('btnSyncOneKeyPassphrase');
         }
     } else {
@@ -1060,7 +979,10 @@ function renderView() {
     const btnLock = document.getElementById('btnLock');
     const onekeyBanner = document.getElementById('onekeyDashboardBanner');
     const ledgerBanner = document.getElementById('ledgerDashboardBanner');
-    const vaultBanner = document.getElementById('vaultDashboardBanner');
+    const ledgerSwitcher = document.querySelector('.ledger-switcher-bar');
+    const quaiView = document.getElementById('quaiLedgerView');
+    const qiView = document.getElementById('qiLedgerView');
+    const isOneKeyOnly = Boolean(state.isHardware && !state.isLedger);
 
     if (!state.configured) {
         setupSection.classList.remove('hidden');
@@ -1069,7 +991,6 @@ function renderView() {
         walletStatusBadge.classList.add('hidden');
         onekeyBanner?.classList.add('hidden');
         ledgerBanner?.classList.add('hidden');
-        vaultBanner?.classList.add('hidden');
     } else {
         setupSection.classList.add('hidden');
         dashboardSection.classList.remove('hidden');
@@ -1079,13 +1000,17 @@ function renderView() {
             btnLock.classList.toggle('hidden', state.isHardware);
         }
         if (onekeyBanner) {
-            onekeyBanner.classList.toggle('hidden', !(state.isHardware && !state.isLedger));
+            onekeyBanner.classList.toggle('hidden', !isOneKeyOnly);
         }
         if (ledgerBanner) {
             ledgerBanner.classList.toggle('hidden', !state.isLedger);
         }
-        if (vaultBanner) {
-            vaultBanner.classList.toggle('hidden', !state.isVault);
+        if (ledgerSwitcher) {
+            ledgerSwitcher.classList.toggle('hidden', isOneKeyOnly);
+        }
+        if (isOneKeyOnly) {
+            quaiView?.classList.remove('hidden');
+            qiView?.classList.add('hidden');
         }
         updateStatusBadge();
     }
@@ -1103,12 +1028,12 @@ function updateStatusBadge() {
     }
     if (state.isUnlocked) {
         badge.className = 'status-badge unlocked';
-        badge.querySelector('.status-icon').textContent = state.isVault ? '🛡️' : '🔓';
-        text.textContent = state.isVault ? `Relayer ${t('statusUnlocked')}` : t('statusUnlocked');
+        badge.querySelector('.status-icon').textContent = '🔓';
+        text.textContent = t('statusUnlocked');
     } else {
         badge.className = 'status-badge locked';
         badge.querySelector('.status-icon').textContent = '🔒';
-        text.textContent = state.isVault ? `Relayer ${t('statusLocked')}` : t('statusLocked');
+        text.textContent = t('statusLocked');
     }
 }
 
@@ -1118,32 +1043,18 @@ function updateDashboardData() {
     document.getElementById('mainAddressText').textContent = hasMain
         ? state.mainAddress
         : (currentLang === 'pt' ? 'Não vinculada (clique em Vincular Principal)' : 'Not linked (click Link Main)');
-    if (state.isVault) {
-        document.getElementById('derivedAddressText').textContent = hasDerived
-            ? state.derivedAddress
-            : (currentLang === 'pt' ? 'Cofre ainda não implantado (envie gás ao Relayer e clique em Implantar)' : 'Vault not deployed yet (fund Relayer with gas and click Deploy)');
-    } else {
-        document.getElementById('derivedAddressText').textContent = hasDerived
-            ? state.derivedAddress
-            : (currentLang === 'pt' ? 'Não vinculada (clique em Vincular Passphrase)' : 'Not linked (click Link Passphrase)');
-    }
+    document.getElementById('derivedAddressText').textContent = hasDerived
+        ? state.derivedAddress
+        : (currentLang === 'pt' ? 'Não vinculada (clique em Vincular Passphrase)' : 'Not linked (click Link Passphrase)');
 
-    // Relabel cards & send options cleanly in OneKey Vault mode
     const mainBadgeEl = document.querySelector('.main-wallet-card .wallet-badge');
     const derivedBadgeEl = document.querySelector('.derived-wallet-card .wallet-badge');
     const optMain = document.querySelector('#sendSourceSelect option[value="main"]');
     const optDerived = document.querySelector('#sendSourceSelect option[value="derived"]');
-    if (state.isVault) {
-        if (mainBadgeEl) mainBadgeEl.textContent = t('vaultMainBadge');
-        if (derivedBadgeEl) derivedBadgeEl.textContent = t('vaultDerivedBadge');
-        if (optMain) optMain.textContent = t('vaultMainBadge');
-        if (optDerived) optDerived.textContent = t('vaultDerivedBadge');
-    } else {
-        if (mainBadgeEl) mainBadgeEl.textContent = t('mainWalletBadge');
-        if (derivedBadgeEl) derivedBadgeEl.textContent = t('derivedWalletBadge');
-        if (optMain) optMain.textContent = t('optMainWallet');
-        if (optDerived) optDerived.textContent = t('optDerivedWallet');
-    }
+    if (mainBadgeEl) mainBadgeEl.textContent = t('mainWalletBadge');
+    if (derivedBadgeEl) derivedBadgeEl.textContent = t('derivedWalletBadge');
+    if (optMain) optMain.textContent = t('optMainWallet');
+    if (optDerived) optDerived.textContent = t('optDerivedWallet');
 
     const explorerBase = `${state.explorerUrl || 'https://quaiscan.io'}/address/`;
     const mainLink = document.getElementById('mainExplorerLink');
@@ -1188,19 +1099,6 @@ function updateDashboardData() {
             } else {
                 linkBtn.classList.add('hidden');
             }
-        }
-    }
-
-    if (state.isVault) {
-        const hw = state.hardware || {};
-        const ownerInfo = document.getElementById('vaultBannerOwnerInfo');
-        if (ownerInfo) {
-            const shortOwner = hw.vaultOwnerEth ? `${hw.vaultOwnerEth.slice(0, 8)}...${hw.vaultOwnerEth.slice(-6)}` : '-';
-            ownerInfo.textContent = `OneKey Owner: ${shortOwner}${hw.vaultUsePassphrase ? ' (25ª)' : ''}`;
-        }
-        const pendingBox = document.getElementById('vaultPendingDeployBox');
-        if (pendingBox) {
-            pendingBox.classList.toggle('hidden', hasDerived);
         }
     }
 
@@ -1536,7 +1434,7 @@ function initEventListeners() {
             document.getElementById(tabId).classList.add('active');
             const softFields = document.getElementById('softwareSetupFields');
             if (softFields) {
-                softFields.classList.toggle('hidden', tabId === 'onekeyTab' || tabId === 'vaultTab' || tabId === 'ledgerTab');
+                softFields.classList.toggle('hidden', tabId === 'onekeyTab' || tabId === 'ledgerTab');
             }
         });
     });
@@ -1566,31 +1464,6 @@ function initEventListeners() {
         }
     });
 
-    // OneKey Smart Contract Vault setup & dashboard listeners
-    document.querySelectorAll('input[name="vaultSetupAction"]').forEach(r => {
-        r.addEventListener('change', () => {
-            const isRestore = document.querySelector('input[name="vaultSetupAction"]:checked')?.value === 'restore_vault';
-            document.getElementById('vaultExistingGroup')?.classList.toggle('hidden', !isRestore);
-        });
-    });
-    document.querySelectorAll('input[name="vaultRelayerMode"]').forEach(r => {
-        r.addEventListener('change', () => {
-            const isImport = document.querySelector('input[name="vaultRelayerMode"]:checked')?.value === 'restore';
-            document.getElementById('vaultRelayerSeedGroup')?.classList.toggle('hidden', !isImport);
-        });
-    });
-    document.getElementById('btnReadVaultOwner')?.addEventListener('click', handleReadVaultOwner);
-    document.getElementById('btnExecuteVaultSetup')?.addEventListener('click', handleVaultSetup);
-    document.getElementById('btnDeployVault')?.addEventListener('click', handleDeployVault);
-    document.getElementById('btnAttachVault')?.addEventListener('click', handleAttachVault);
-    document.getElementById('btnCopyVaultSendLog')?.addEventListener('click', () => {
-        const logText = document.getElementById('vaultSendDiagLog')?.textContent || '';
-        if (logText) {
-            navigator.clipboard.writeText(logText);
-            showToast(t('copiedToast'), 'success');
-        }
-    });
-
     // OneKey Hardware Wallet setup & sync controls
     document.getElementById('btnConnectOneKey')?.addEventListener('click', handleConnectOneKey);
     document.getElementById('btnRetryOneKey')?.addEventListener('click', handleConnectOneKey);
@@ -1603,7 +1476,6 @@ function initEventListeners() {
             handleLinkOneKeyPassphrase();
         }
     });
-    document.getElementById('onekeyExperimentalSignCheck')?.addEventListener('change', updateSendModalFields);
     document.getElementById('btnCopyOneKeyLog')?.addEventListener('click', () => {
         const logText = document.getElementById('onekeyDiagLog')?.textContent || '';
         if (logText) {
@@ -1897,16 +1769,12 @@ async function handleUnlock() {
 // ============================================================
 function openSendModal(source = 'main') {
     document.getElementById('sendSourceSelect').value = source;
-    if (state.isHardware || state.isVault) {
+    if (state.isHardware) {
         const savedTransport = localStorage.getItem('quai_onekey_transport') || 'webusb';
         const radio = document.querySelector(`input[name="onekeySendTransport"][value="${savedTransport}"]`);
         if (radio) radio.checked = true;
-        const vaultRadio = document.querySelector(`input[name="vaultSendTransport"][value="${savedTransport}"]`);
-        if (vaultRadio) vaultRadio.checked = true;
         document.getElementById('onekeySendLiveBanner')?.classList.add('hidden');
         document.getElementById('onekeySendErrorBox')?.classList.add('hidden');
-        document.getElementById('vaultSendLiveBanner')?.classList.add('hidden');
-        document.getElementById('vaultSendErrorBox')?.classList.add('hidden');
         document.getElementById('ledgerSendLiveBanner')?.classList.add('hidden');
         document.getElementById('ledgerSendErrorBox')?.classList.add('hidden');
     }
@@ -1989,7 +1857,6 @@ function updateSendModalFields() {
     const bip39Group = document.getElementById('sendBip39Group');
     const passwordGroup = document.getElementById('sendPasswordGroup');
     const onekeyNotice = document.getElementById('onekeySendNotice');
-    const vaultPanel = document.getElementById('vaultSendPanel');
     const ledgerPanel = document.getElementById('ledgerSendPanel');
     const submitBtn = document.getElementById('btnConfirmSend');
 
@@ -2013,7 +1880,6 @@ function updateSendModalFields() {
         bip39Group.classList.add('hidden');
         passwordGroup.classList.add('hidden');
         onekeyNotice?.classList.add('hidden');
-        vaultPanel?.classList.add('hidden');
         ledgerPanel?.classList.remove('hidden');
 
         const hw = state.hardware || {};
@@ -2035,7 +1901,6 @@ function updateSendModalFields() {
     if (state.isHardware) {
         bip39Group.classList.add('hidden');
         passwordGroup.classList.add('hidden');
-        vaultPanel?.classList.add('hidden');
         onekeyNotice?.classList.remove('hidden');
 
         const hw = state.hardware || {};
@@ -2046,41 +1911,22 @@ function updateSendModalFields() {
                 : (hw.mainDerivationPath || "m/44'/994'/0'/0/0");
         }
 
-        const expCheck = document.getElementById('onekeyExperimentalSignCheck');
-        const allowExp = Boolean(expCheck && expCheck.checked);
         if (submitBtn) {
-            submitBtn.disabled = !allowExp;
-            submitBtn.innerHTML = `<span class="btn-text">${allowExp ? t('onekeyBtnSignExperimental') : t('onekeyBtnAwaitFirmware')}</span>`;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span class="btn-text">${t('onekeyBtnSignExperimental')}</span>`;
         }
         return;
     }
 
     onekeyNotice?.classList.add('hidden');
 
-    // OneKey Smart Contract Vault mode: sending FROM Vault ('derived') uses OneKey EIP-191 + Relayer
-    if (state.isVault && sourceSelect.value === 'derived') {
-        bip39Group.classList.add('hidden');
-        vaultPanel?.classList.remove('hidden');
-        if (!state.isUnlocked) {
-            passwordGroup.classList.remove('hidden');
-        } else {
-            passwordGroup.classList.add('hidden');
-        }
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `<span class="btn-text">${t('vaultBtnSignAndSend')}</span>`;
-        }
-        return;
-    }
-
-    vaultPanel?.classList.add('hidden');
     if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `<span class="btn-text" data-i18n="btnBroadcast">${t('btnBroadcast')}</span>`;
     }
 
     // If source is derived and not cached in session (software wallet only)
-    if (!state.isVault && sourceSelect.value === 'derived' && !state.hasBip39InSession) {
+    if (sourceSelect.value === 'derived' && !state.hasBip39InSession) {
         bip39Group.classList.remove('hidden');
     } else {
         bip39Group.classList.add('hidden');
@@ -2113,15 +1959,9 @@ async function handleSendTransaction(e) {
         return;
     }
 
-    // Hardware Wallet (OneKey Classic 1S watch-only) experimental signing pipeline
+    // Hardware Wallet (OneKey Classic 1S) direct device signing pipeline
     if (state.isHardware) {
         await handleOneKeyExperimentalSend({ source, toAddress, amount });
-        return;
-    }
-
-    // OneKey Smart Contract Vault withdrawal (signed on OneKey Classic 1S EIP-191 + relayed by Main)
-    if (state.isVault && source === 'derived') {
-        await handleVaultSignedTransfer({ toAddress, amount, password });
         return;
     }
 
@@ -2856,12 +2696,6 @@ async function handleLinkOneKeyPassphrase() {
 }
 
 async function handleOneKeyExperimentalSend({ source, toAddress, amount }) {
-    const expCheck = document.getElementById('onekeyExperimentalSignCheck');
-    if (!expCheck || !expCheck.checked) {
-        showToast(t('onekeySignWarnDesc'), 'warning');
-        return;
-    }
-
     const selectedMode =
         document.querySelector('input[name="onekeySendTransport"]:checked')?.value ||
         getPreferredOneKeyTransport();
@@ -3023,466 +2857,6 @@ async function handleOneKeyExperimentalSend({ source, toAddress, amount }) {
         setSendBanner('', false);
         setSendError(displayErr);
         showToast(t('errorSending') + displayErr, 'error');
-    } finally {
-        if (session) {
-            try { await session.close(); } catch (_) {}
-        }
-        updateSendModalFields();
-    }
-}
-
-// ONEKEY SMART CONTRACT VAULT (EIP-191 + RELAYER) HANDLERS
-// ============================================================
-async function handleReadVaultOwner() {
-    const btn = document.getElementById('btnReadVaultOwner');
-    const banner = document.getElementById('vaultOwnerLiveBanner');
-    const bannerText = document.getElementById('vaultOwnerLiveBannerText');
-    const errBox = document.getElementById('vaultOwnerErrorBox');
-    const errText = document.getElementById('vaultOwnerErrorText');
-    const detectedBox = document.getElementById('vaultOwnerDetectedBox');
-
-    const mode = document.querySelector('input[name="vaultOneKeyTransport"]:checked')?.value || 'webusb';
-    const usePassphrase = Boolean(document.getElementById('vaultUsePassphraseCheck')?.checked);
-    localStorage.setItem('quai_onekey_transport', mode);
-
-    const setBanner = (msg, show = true) => {
-        if (!banner || !bannerText) return;
-        if (!show) { banner.classList.add('hidden'); return; }
-        bannerText.textContent = msg;
-        banner.classList.remove('hidden');
-    };
-    const setErr = (msg) => {
-        if (!errBox || !errText) return;
-        if (!msg) { errBox.classList.add('hidden'); errText.textContent = ''; return; }
-        errText.textContent = msg;
-        errBox.classList.remove('hidden');
-    };
-
-    state.vaultPendingOwner = null;
-    detectedBox?.classList.add('hidden');
-    setErr('');
-    setBanner(
-        mode === 'ble'
-            ? (currentLang === 'pt' ? 'Selecione sua OneKey Classic 1S no Bluetooth...' : 'Select your OneKey Classic 1S in Bluetooth picker...')
-            : (currentLang === 'pt' ? 'Selecione sua OneKey Classic 1S no USB...' : 'Select your OneKey Classic 1S in USB picker...'),
-        true
-    );
-
-    if (btn) btn.disabled = true;
-    let session = null;
-    try {
-        session = await createOneKeySessionFromUi(mode, (m) => console.log('[Vault Owner]', m));
-        const res = await session.getEthereumOwnerAddress({
-            isHiddenWallet: usePassphrase,
-            showDisplay: true,
-            callbacks: {
-                onPinRequest: async () => {
-                    setBanner(currentLang === 'pt' ? '🔐 Digite o PIN da OneKey Classic 1S na matriz.' : '🔐 Enter your OneKey Classic 1S PIN on the matrix.');
-                    return await promptOneKeyPinMatrix();
-                },
-                onWebPassphrasePrompt: async () => {
-                    setBanner(currentLang === 'pt' ? '🔑 Digite a Passphrase na Web e confirme na tela da OneKey Classic 1S.' : '🔑 Type your Passphrase on the Web and confirm on your OneKey Classic 1S.');
-                    return await promptOneKeyWebPassphrase({ allowSkip: false });
-                },
-                onPassphraseSent: ({ isEmpty }) => {
-                    if (!isEmpty) {
-                        setBanner(currentLang === 'pt' ? '📟 Confirme a Passphrase nos botões físicos da sua OneKey Classic 1S!' : '📟 Confirm the Passphrase on your OneKey Classic 1S physical buttons!');
-                    }
-                },
-                onButtonRequest: () => {
-                    setBanner(currentLang === 'pt' ? '👀 Confira e confirme o endereço Ethereum (m/44\'/60\'/0\'/0/0) no visor da sua OneKey Classic 1S!' : '👀 Verify and confirm the Ethereum owner address (m/44\'/60\'/0\'/0/0) on your OneKey Classic 1S!');
-                }
-            }
-        });
-
-        state.vaultPendingOwner = {
-            address: res.address,
-            path: res.path,
-            usePassphrase,
-            device: {
-                vendor: res.features.vendor || 'OneKey',
-                model: res.features.model || 'Classic 1S',
-                label: res.features.label || 'OneKey Classic 1S',
-                deviceId: res.features.deviceId || '',
-                firmwareVersion: res.features.firmwareVersion || ''
-            }
-        };
-
-        document.getElementById('vaultOwnerAddressDisplay').textContent = res.address;
-        document.getElementById('vaultOwnerMetaDisplay').textContent =
-            `${state.vaultPendingOwner.device.label} (${state.vaultPendingOwner.device.model}) • FW v${state.vaultPendingOwner.device.firmwareVersion || '?'} • ${usePassphrase ? (currentLang === 'pt' ? 'Com Passphrase (25ª)' : 'With Passphrase (25th)') : (currentLang === 'pt' ? 'Carteira Principal' : 'Standard Wallet')}`;
-        detectedBox?.classList.remove('hidden');
-        setBanner('', false);
-        showToast(currentLang === 'pt' ? 'Endereço Dono OneKey lido com sucesso!' : 'OneKey owner address read successfully!', 'success');
-    } catch (err) {
-        const msg = err && err.message ? err.message : String(err);
-        setBanner('', false);
-        setErr(msg);
-        showToast(t('errorPrefix') + msg, 'error');
-    } finally {
-        if (session) {
-            try { await session.close(); } catch (_) {}
-        }
-        if (btn) btn.disabled = false;
-    }
-}
-
-async function handleVaultSetup() {
-    if (!state.vaultPendingOwner || !state.vaultPendingOwner.address) {
-        showToast(
-            currentLang === 'pt'
-                ? 'Primeiro clique em "Ler Endereço Dono na OneKey Classic 1S".'
-                : 'First click "Read Owner Address from OneKey Classic 1S".',
-            'warning'
-        );
-        return;
-    }
-
-    const setupAction = document.querySelector('input[name="vaultSetupAction"]:checked')?.value || 'create_vault';
-    const existingVaultAddress = setupAction === 'restore_vault'
-        ? (document.getElementById('vaultExistingAddressInput')?.value || '').trim()
-        : '';
-
-    if (setupAction === 'restore_vault' && !existingVaultAddress) {
-        showToast(
-            currentLang === 'pt'
-                ? 'Cole o endereço 0x00... do contrato Cofre existente.'
-                : 'Paste the 0x00... address of your existing Vault contract.',
-            'error'
-        );
-        return;
-    }
-
-    const relayerMode = document.querySelector('input[name="vaultRelayerMode"]:checked')?.value || 'create';
-    const relayerSeed = (document.getElementById('vaultRelayerSeedInput')?.value || '').trim();
-    const password = document.getElementById('vaultPasswordInput')?.value || '';
-    const confirmPassword = document.getElementById('vaultPasswordConfirmInput')?.value || '';
-
-    if (!password || password.length < 6) {
-        showToast(t('errorPasswordTooShort'), 'error');
-        return;
-    }
-    if (password !== confirmPassword) {
-        showToast(t('errorPasswordsMismatch'), 'error');
-        return;
-    }
-    if (relayerMode === 'restore' && (!relayerSeed || relayerSeed.split(/\s+/).length < 12)) {
-        showToast(t('errorInvalidSeed'), 'error');
-        return;
-    }
-
-    const btn = document.getElementById('btnExecuteVaultSetup');
-    if (btn) {
-        btn.disabled = true;
-        btn.textContent = t('btnConfiguring');
-    }
-
-    try {
-        const res = await fetch('/api/vault/setup', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                relayerAction: relayerMode,
-                wordCount: 12,
-                relayerSeedPhrase: relayerMode === 'restore' ? relayerSeed : undefined,
-                password,
-                vaultOwnerEth: state.vaultPendingOwner.address,
-                vaultOwnerPath: state.vaultPendingOwner.path,
-                vaultUsePassphrase: state.vaultPendingOwner.usePassphrase,
-                existingVaultAddress: existingVaultAddress || undefined,
-                device: state.vaultPendingOwner.device
-            })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-
-        state.configured = true;
-        state.walletType = 'onekey-vault';
-        state.isHardware = false;
-        state.isVault = true;
-        state.hardware = data.hardware;
-        state.isUnlocked = true;
-        state.mainAddress = data.mainAddress;
-        state.derivedAddress = data.derivedAddress;
-        state.hasDerivedWallet = Boolean(data.derivedAddress);
-        state.cipherAlgo = 'aes-256-gcm';
-        state.vaultPendingOwner = null;
-
-        renderView();
-        updateSettingsInfo();
-        updateDashboardData();
-        fetchBalances();
-        fetchTransactions();
-
-        if (relayerMode === 'create' && data.seedPhrase) {
-            state.generatedSeed = data.seedPhrase;
-            showSeedBackupModal(data.seedPhrase);
-        } else {
-            showToast(t('vaultSetupSuccessToast'), 'success');
-        }
-    } catch (err) {
-        showToast(t('errorSetup') + err.message, 'error');
-    } finally {
-        if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = `<span class="btn-text" data-i18n="btnFinishVaultSetup">${t('btnFinishVaultSetup')}</span>`;
-        }
-    }
-}
-
-async function handleDeployVault() {
-    let password;
-    if (!state.isUnlocked) {
-        password = prompt(
-            currentLang === 'pt'
-                ? 'Digite a senha da Carteira Relayer (gás) para implantar o Cofre OneKey na Quai Cyprus-1:'
-                : 'Enter your Relayer (gas) wallet password to deploy the OneKey Vault on Quai Cyprus-1:'
-        );
-        if (!password) return;
-    }
-
-    const btn = document.getElementById('btnDeployVault');
-    const origHtml = btn ? btn.innerHTML : '';
-    if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<span class="pulse-dot"></span> ${currentLang === 'pt' ? 'Implantando Cofre na Cyprus-1...' : 'Deploying Vault on Cyprus-1...'}`;
-    }
-
-    try {
-        showToast(
-            currentLang === 'pt'
-                ? 'Fazendo deploy do contrato QuaiOneKeyVault na Cyprus-1 (aguarde mineração do bloco)...'
-                : 'Deploying QuaiOneKeyVault contract on Cyprus-1 (awaiting block confirmation)...',
-            'info'
-        );
-        const res = await fetch('/api/vault/deploy', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password: password || undefined })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-
-        state.derivedAddress = data.vaultAddress;
-        state.hasDerivedWallet = true;
-        state.hardware = data.hardware;
-        state.isUnlocked = true;
-
-        updateStatusBadge();
-        updateSettingsInfo();
-        updateDashboardData();
-        fetchBalances();
-
-        const txLink = data.explorerUrl ? { href: data.explorerUrl, label: 'QuaiScan ↗' } : null;
-        showToast(`${t('vaultDeployedToast')} (${data.vaultAddress.slice(0, 10)}...)`, 'success', txLink);
-    } catch (err) {
-        showToast(t('errorPrefix') + err.message, 'error');
-    } finally {
-        if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = origHtml;
-        }
-    }
-}
-
-async function handleAttachVault() {
-    const input = document.getElementById('vaultAttachAddressInput');
-    const vaultAddress = (input?.value || '').trim();
-    if (!vaultAddress) {
-        showToast(currentLang === 'pt' ? 'Informe o endereço 0x00... do contrato Cofre.' : 'Enter the 0x00... Vault contract address.', 'warning');
-        return;
-    }
-
-    const btn = document.getElementById('btnAttachVault');
-    if (btn) btn.disabled = true;
-    try {
-        const res = await fetch('/api/vault/attach', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ vaultAddress })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-
-        state.derivedAddress = data.vaultAddress;
-        state.hasDerivedWallet = true;
-        state.hardware = data.hardware;
-        if (input) input.value = '';
-
-        updateSettingsInfo();
-        updateDashboardData();
-        fetchBalances();
-        showToast(t('vaultAttachedToast'), 'success');
-    } catch (err) {
-        showToast(t('errorPrefix') + err.message, 'error');
-    } finally {
-        if (btn) btn.disabled = false;
-    }
-}
-
-async function handleVaultSignedTransfer({ toAddress, amount, password }) {
-    const selectedMode =
-        document.querySelector('input[name="vaultSendTransport"]:checked')?.value ||
-        getPreferredOneKeyTransport();
-    localStorage.setItem('quai_onekey_transport', selectedMode);
-
-    if (!state.isUnlocked && !password) {
-        showToast(
-            currentLang === 'pt'
-                ? 'Digite a senha da Carteira Relayer (para pagar o gás da transação).'
-                : 'Enter your Relayer wallet password (to pay transaction gas).',
-            'error'
-        );
-        return;
-    }
-
-    const liveBanner = document.getElementById('vaultSendLiveBanner');
-    const liveText = document.getElementById('vaultSendLiveBannerText');
-    const errBox = document.getElementById('vaultSendErrorBox');
-    const errText = document.getElementById('vaultSendErrorText');
-    const diagWrap = document.getElementById('vaultSendDiagWrapper');
-    const diagLog = document.getElementById('vaultSendDiagLog');
-
-    const setBanner = (msg, show = true) => {
-        if (!liveBanner || !liveText) return;
-        if (!show) { liveBanner.classList.add('hidden'); return; }
-        liveText.textContent = msg;
-        liveBanner.classList.remove('hidden');
-    };
-    const setErr = (msg) => {
-        if (!errBox || !errText) return;
-        if (!msg) { errBox.classList.add('hidden'); errText.textContent = ''; return; }
-        errText.textContent = msg;
-        errBox.classList.remove('hidden');
-    };
-    const appendLog = (msg) => {
-        const ts = new Date().toLocaleTimeString('pt-BR', { hour12: false });
-        const line = `[${ts}] ${msg}`;
-        console.log('[Vault Send]', line);
-        if (diagWrap) diagWrap.classList.remove('hidden');
-        if (diagLog) {
-            diagLog.textContent += (diagLog.textContent ? '\n' : '') + line;
-            diagLog.scrollTop = diagLog.scrollHeight;
-        }
-    };
-
-    if (diagLog) diagLog.textContent = '';
-    setErr('');
-    setBanner(
-        selectedMode === 'ble'
-            ? (currentLang === 'pt' ? 'Selecione sua OneKey Classic 1S no Bluetooth...' : 'Select your OneKey Classic 1S in Bluetooth picker...')
-            : (currentLang === 'pt' ? 'Selecione sua OneKey Classic 1S no USB...' : 'Select your OneKey Classic 1S in USB picker...'),
-        true
-    );
-
-    const btn = document.getElementById('btnConfirmSend');
-    btn.disabled = true;
-    btn.innerHTML = `<span class="pulse-dot"></span> ${t('btnConnectingOneKey')}`;
-
-    let session = null;
-    try {
-        // CRITICAL: Open WebUSB/BLE picker IMMEDIATELY while user click gesture is active!
-        appendLog(`Conectando OneKey Classic 1S (${selectedMode}) para assinar saque do Cofre...`);
-        session = await createOneKeySessionFromUi(selectedMode, appendLog);
-
-        setBanner(currentLang === 'pt' ? 'Consultando nonce do Cofre na Quai Cyprus-1...' : 'Fetching Vault nonce from Quai Cyprus-1...');
-        const prepRes = await fetch('/api/vault/prepare-transfer', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ toAddress, amount })
-        });
-        const prepData = await prepRes.json();
-        if (prepData.error) throw new Error(prepData.error);
-
-        const tr = prepData.transfer;
-        appendLog(`Autorização preparada: Vault=${tr.vaultAddress} Nonce=${tr.nonce} To=${tr.toAddress} Amount=${tr.amountQuai} QUAI (${tr.amountWei} wei)`);
-
-        setBanner(
-            currentLang === 'pt'
-                ? 'Enviando mensagem legível EIP-191 para sua OneKey Classic 1S... Confira endereço e valor no visor!'
-                : 'Sending clear-text EIP-191 message to your OneKey Classic 1S... Verify destination and amount on screen!'
-        );
-
-        const sig = await session.signEthereumPersonalMessage({
-            path: tr.ownerPath,
-            message: tr.message,
-            isHiddenWallet: tr.usePassphrase,
-            callbacks: {
-                onPinRequest: async () => {
-                    appendLog('OneKey solicitou PIN (PinMatrixRequest).');
-                    setBanner(currentLang === 'pt' ? '🔐 Digite o PIN da OneKey Classic 1S na matriz.' : '🔐 Enter your OneKey Classic 1S PIN on the matrix.');
-                    return await promptOneKeyPinMatrix();
-                },
-                onWebPassphrasePrompt: async () => {
-                    appendLog('Solicitando Passphrase (25ª palavra) na Web...');
-                    setBanner(currentLang === 'pt' ? '🔑 Digite a Passphrase na Web e confirme na tela da OneKey Classic 1S.' : '🔑 Type your Passphrase on the Web and confirm on your OneKey Classic 1S.');
-                    return await promptOneKeyWebPassphrase({ allowSkip: false });
-                },
-                onPassphraseSent: ({ isEmpty }) => {
-                    if (!isEmpty) {
-                        appendLog('Passphrase enviada — aguardando confirmação física na OneKey 1S.');
-                        setBanner(currentLang === 'pt' ? '📟 Confirme a Passphrase nos botões físicos da OneKey Classic 1S!' : '📟 Confirm the Passphrase on your OneKey Classic 1S physical buttons!');
-                    }
-                },
-                onButtonRequest: ({ code }) => {
-                    appendLog(`ButtonRequest (code=${code}) — mensagem exibida no visor da OneKey Classic 1S!`);
-                    setBanner(
-                        currentLang === 'pt'
-                            ? `👀 Olhe o visor da OneKey Classic 1S! Confira To: ${tr.toAddress.slice(0, 10)}... e Wei: ${tr.amountWei} e aperte Confirmar!`
-                            : `👀 Look at your OneKey Classic 1S! Verify To: ${tr.toAddress.slice(0, 10)}... and Wei: ${tr.amountWei} and press Confirm!`
-                    );
-                }
-            }
-        });
-
-        appendLog(`Assinatura EIP-191 recebida da OneKey! Signer=${sig.address} v=${sig.v}`);
-        setBanner(
-            currentLang === 'pt'
-                ? '✅ Assinado na OneKey! Transmitindo transação via Carteira Relayer na Quai Cyprus-1...'
-                : '✅ Signed on OneKey! Relaying transaction via Relayer Wallet on Quai Cyprus-1...'
-        );
-
-        const execRes = await fetch('/api/vault/execute-transfer', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                toAddress: tr.toAddress,
-                amountWei: tr.amountWei,
-                nonce: tr.nonce,
-                deadline: tr.deadline,
-                v: sig.v,
-                r: sig.r,
-                s: sig.s,
-                signatureHex: sig.signatureHex,
-                password: password || undefined
-            })
-        });
-        const execData = await execRes.json();
-        if (execData.error) throw new Error(execData.error);
-
-        appendLog(`Transação transmitida! Hash=${execData.hash}`);
-        setBanner('', false);
-
-        const txLink = execData.explorerUrl ? { href: execData.explorerUrl, label: 'QuaiScan ↗' } : null;
-        if (execData.pending) {
-            showToast(execData.message || `${t('txSentPending')} ${execData.hash.slice(0, 10)}...`, 'warning', txLink);
-        } else {
-            showToast(`${t('sendSuccessToast')} ${execData.blockNumber}! Hash: ${execData.hash.slice(0, 10)}...`, 'success', txLink);
-        }
-
-        document.getElementById('sendModal').classList.add('hidden');
-        document.getElementById('sendDestInput').value = '';
-        document.getElementById('sendAmountInput').value = '';
-        setTimeout(() => {
-            fetchBalances();
-            fetchTransactions();
-        }, 1500);
-    } catch (err) {
-        const msg = err && err.message ? err.message : String(err);
-        appendLog(`ERRO: ${msg}`);
-        setBanner('', false);
-        setErr(msg);
-        showToast(t('errorSending') + msg, 'error');
     } finally {
         if (session) {
             try { await session.close(); } catch (_) {}
@@ -4002,7 +3376,6 @@ async function handleSaveLedgerWallet() {
         state.walletType = 'ledger';
         state.isHardware = true;
         state.isLedger = true;
-        state.isVault = false;
         state.hardware = data.hardware;
         state.isUnlocked = false;
         state.mainAddress = data.mainAddress;

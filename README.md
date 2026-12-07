@@ -231,7 +231,7 @@ node scripts/compile-vault.js
 
 ## Doações
 
-**QUAI (Cyprus-1):** `0x003d09d08Fd59241EB1C9EA4F450A1dD11a0adf1`
+**QUAI (Cyprus-1):** `0x003004CfEe0486557A646b7C2e117a42ee1A104f`
 
 ---
 

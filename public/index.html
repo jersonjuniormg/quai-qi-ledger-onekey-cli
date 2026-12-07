@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quai Network Web Wallet | Energy-Based Proof-of-Work</title>
+    <link rel="icon" type="image/svg+xml" href="assets/quai-logo.svg">
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="quai-theme intro-active">
+    <!-- BACKGROUND INTERACTIVE 3D Q-SHARD CANVAS -->
+    <canvas id="quaiNetworkCanvas"></canvas>
+    <div class="grid-overlay"></div>
+    <div class="vignette-overlay"></div>
+
+    <!-- ============================================================ -->
+    <!-- OFFICIAL QUAI-STYLE INTERACTIVE CINEMATIC INTRO OVERLAY      -->
+    <!-- ============================================================ -->
+    <div id="quaiIntroOverlay" class="quai-intro-overlay" aria-label="Quai Network Intro">
+        <!-- Top Navigation Bar (Official qu.ai octagonal pill aesthetic) -->
+        <div class="intro-topbar">
+            <div class="intro-brand">
+                <div class="intro-logo-circle">
+                    <img src="assets/quai-logo.svg" alt="Quai Network Logo" class="intro-logo-img">
+                </div>
+                <span class="intro-brand-name">QUAI NETWORK</span>
+            </div>
+
+            <div class="intro-nav-pills">
+                <button id="btnIntroEnterTop" class="quai-oct-pill quai-oct-pill-primary" type="button" data-i18n="introEnterWallet">ACESSAR CARTEIRA</button>
+                <a href="https://www.qu.ai" target="_blank" rel="noopener" class="quai-oct-pill">QU.AI ↗</a>
+                <a href="https://quaiscan.io" target="_blank" rel="noopener" class="quai-oct-pill">QUAISCAN ↗</a>
+                <button id="introLangPtBtn" class="quai-oct-pill quai-oct-pill-sm active" type="button">PT</button>
+                <button id="introLangEnBtn" class="quai-oct-pill quai-oct-pill-sm" type="button">EN</button>
+            </div>
+        </div>
+
+        <!-- Right-side 4-Layer Shard Stack Indicator -->
+        <div class="intro-shard-stack" aria-hidden="true">
+            <svg viewBox="0 0 40 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="20,4 37,13 20,22 3,13" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                <polygon points="20,20 37,29 20,38 3,29" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
+                <polygon points="20,36 37,45 20,54 3,45" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <polygon points="20,52 37,61 20,70 3,61" stroke="#FF2424" stroke-width="1.5" class="shard-active-layer"/>
+            </svg>
+        </div>
+
+        <!-- Lower Hero Typography + Bottom Telemetry Strip -->
+        <div class="intro-bottom-stage">
+            <h1 class="intro-mega-title" data-i18n="introMegaTitle">RECONSTRUINDO A MOEDA</h1>
+
+            <div class="intro-sub-rail">
+                <span data-i18n="introRailLeft">UMA NOVA MOEDA</span>
+                <span class="rail-line"></span>
+                <span data-i18n="introRailCenter">UM NOVO SISTEMA FINANCEIRO</span>
+                <span class="rail-line"></span>
+                <span data-i18n="introRailRight">UM NOVO MUNDO</span>
+            </div>
+
+            <div class="intro-footer-hud">
+                <!-- Bottom-left: Wireframe Globe + Telemetry -->
+                <div class="intro-telemetry">
+                    <svg class="intro-globe-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="24" cy="24" r="20" stroke="#E20101" stroke-width="1.2" stroke-opacity="0.85"/>
+                        <ellipse cx="24" cy="24" rx="10" ry="20" stroke="#E20101" stroke-width="1" stroke-opacity="0.7"/>
+                        <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#E20101" stroke-width="1" stroke-opacity="0.6"/>
+                        <line x1="4" y1="24" x2="44" y2="24" stroke="#E20101" stroke-width="1" stroke-opacity="0.7"/>
+                        <line x1="24" y1="4" x2="24" y2="44" stroke="#E20101" stroke-width="1" stroke-opacity="0.7"/>
+                    </svg>
+                    <div class="intro-telemetry-lines">
+                        <span class="t-line-bright">/ LAUNCHING_QUAI_WALLET</span>
+                        <span class="t-line-mid">/ SEQUENCE_INITIATED</span>
+                        <span class="t-line-red" data-i18n="introTelemetryAction">/ MOVA O MOUSE • CLIQUE OU ROLE PARA ENTRAR</span>
+                    </div>
+                </div>
+
+                <!-- Bottom-center: Enter Wallet Trigger -->
+                <button id="btnEnterWallet" class="intro-enter-trigger" type="button">
+                    <span data-i18n="introEnterCta">ENTRAR NA CARTEIRA</span>
+                    <span class="intro-chevron">⌄</span>
+                </button>
+
+                <!-- Bottom-right: Quai Manifesto -->
+                <div class="intro-manifesto">
+                    <span class="manifesto-dot"></span>
+                    <p data-i18n="introManifesto">&gt; QUAI NETWORK É UMA BLOCKCHAIN CONSTRUÍDA PARA A ECONOMIA DO FUTURO — ONDE ENERGIA, IA E COMPUTAÇÃO SE TORNAM MOEDA. SEM INTERMEDIÁRIOS. SEM BANCOS.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- TOP HUD SYSTEM BAR -->
+        <div class="hud-topbar">
+            <div class="hud-left">
+                <span class="hud-tag">PROTOCOL // QUAI 2.0</span>
+                <span class="hud-tag">CHAIN // CYPRUS-1</span>
+                <span class="hud-tag hud-live"><span class="hud-blink">●</span> MAINNET SHARD</span>
+            </div>
+            <div class="hud-right">
+                <button type="button" id="hudQuaiPricePill" class="hud-tag hud-price-tag" title="Cotação QUAI em tempo real (USD / BRL)" data-i18n-title="titleQuaiPricePill">
+                    <span class="hud-price-dot"></span>
+                    <span>QUAI:</span>
+                    <strong id="hudQuaiPriceVal">$—</strong>
+                    <span id="hudQuaiPriceDelta" class="hud-price-delta hidden">0.00%</span>
+                </button>
+                <span class="hud-tag">PoW ENERGY CURRENCY</span>
+                <a href="https://www.qu.ai" target="_blank" class="hud-link" rel="noopener">QU.AI ↗</a>
+                <a href="https://quaiscan.io" target="_blank" class="hud-link" rel="noopener">QUAISCAN ↗</a>
+            </div>
+        </div>
+
+        <!-- MAIN HEADER -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-wrapper" id="btnReplayIntro" title="Ver Animação Quai 3D" data-i18n-title="titleReplayIntro" style="cursor: pointer;">
+                    <!-- Official Quai Logo from qu.ai -->
+                    <div class="quai-brand-badge">
+                        <img src="assets/quai-logo.svg" alt="Quai Network Logo" class="quai-official-logo">
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-title-row">
+                            <h1>QUAI <span>WALLET</span></h1>
+                            <span class="version-tag">WEB v2.0</span>
+                        </div>
+                        <p class="logo-subtitle">Energy-Based Proof-of-Work Architecture</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <!-- Status Badge -->
+                <div id="walletStatusBadge" class="status-badge locked hidden">
+                    <span class="status-icon">🔒</span>
+                    <span id="statusBadgeText">Bloqueada</span>
+                </div>
+
+                <!-- Theme Switch (Dark / Light) -->
+                <button id="themeToggleBtn" type="button" class="theme-toggle-btn" title="Alternar Tema (Escuro / Claro)" data-i18n-title="titleToggleTheme" aria-label="Alternar Tema">
+                    <span id="themeToggleIcon">☀️</span>
+                </button>
+
+                <!-- Privacy Camouflage Toggle (Hide Balances & Addresses) -->
+                <button id="privacyToggleBtn" type="button" class="theme-toggle-btn privacy-toggle-btn" title="Camuflar Saldos e Endereços" data-i18n-title="titleTogglePrivacy" aria-label="Camuflar Saldos e Endereços" aria-pressed="false">
+                    <svg id="privacyEyeOpenSvg" class="privacy-eye-svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg id="privacyEyeClosedSvg" class="privacy-eye-svg hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                </button>
+
+                <!-- Festive Santa & Music Toggles -->
+                <button id="santaToggleBtn" type="button" class="theme-toggle-btn" title="Papai Noel 🎅" aria-label="Alternar Papai Noel">
+                    <span>🎅</span>
+                </button>
+                <button id="santaMusicToggleBtn" type="button" class="theme-toggle-btn" title="Música Natalina 🎵" aria-label="Alternar Música Natalina">
+                    <span id="santaMusicIcon">🎵</span>
+                </button>
+
+                <!-- Language Selector -->
+                <div class="lang-switch">
+                    <button id="langPtBtn" class="lang-btn active" title="Português">PT</button>
+                    <button id="langEnBtn" class="lang-btn" title="English">EN</button>
+                </div>
+
+                <!-- Wallet Actions (when configured) -->
+                <div id="headerActions" class="header-actions hidden">
+                    <button id="btnLock" class="btn btn-hud btn-sm" data-i18n="lockWallet">
+                        🔒 Bloquear
+                    </button>
+                    <button id="btnSettings" class="btn btn-hud-ghost btn-sm" title="Configurações" data-i18n-title="titleSettings">
+                        ⚙️
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- NOTIFICATION TOAST CONTAINER -->
+        <div id="toastContainer" class="toast-container"></div>
+
+        <!-- MAIN VIEW CONTAINER -->
+        <main class="main-content">
+            
+            <!-- VIEW 1: SETUP WIZARD (When no wallet exists) -->
+            <section id="setupSection" class="view-section">
+                <div class="setup-card hud-box">
+                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                    
+                    <div class="setup-header">
+                        <h2 data-i18n="setupTitle">Configuração da Carteira</h2>
+                        <p data-i18n="setupSubtitle">Crie uma nova frase semente segura ou restaure uma carteira Quai existente.</p>
+                    </div>
+
+                    <!-- Setup Tabs -->
+                    <div class="tabs-container tabs-wrap">
+                        <button class="tab-btn active" data-tab="createTab" data-i18n="tabCreate">Criar Nova Carteira</button>
+                        <button class="tab-btn" data-tab="restoreTab" data-i18n="tabRestore">Restaurar Carteira</button>
+                        <button class="tab-btn tab-btn-ledger" data-tab="ledgerTab" data-i18n="tabLedger">🔐 Ledger (Nativo 994')</button>
+                        <button class="tab-btn tab-btn-onekey" data-tab="onekeyTab" data-i18n="tabOneKey">🔌 OneKey Física (1S)</button>
+                        <button class="tab-btn tab-btn-vault" data-tab="vaultTab" data-i18n="tabVault">🛡️ Cofre OneKey (Enviar Hoje)</button>
+                    </div>
+
+                    <!-- TAB: CREATE -->
+                    <div id="createTab" class="tab-pane active">
+                        <div class="form-group">
+                            <label data-i18n="seedLengthLabel">Tamanho da Frase Semente:</label>
+                            <div class="radio-pills">
+                                <label class="radio-pill">
+                                    <input type="radio" name="wordCount" value="12" checked>
+                                    <span data-i18n="words12">12 Palavras</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="wordCount" value="24">
+                                    <span data-i18n="words24">24 Palavras</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="info-alert">
+                            <span class="alert-icon">⚡</span>
+                            <span data-i18n="createNotice">Uma nova frase semente aleatória e criptograficamente segura será gerada no padrão Quai Network.</span>
+                        </div>
+                    </div>
+
+                    <!-- TAB: RESTORE -->
+                    <div id="restoreTab" class="tab-pane">
+                        <div class="form-group">
+                            <label data-i18n="pasteSeedLabel">Cole sua Frase Semente (12 ou 24 palavras):</label>
+                            <textarea id="restoreSeedInput" class="form-control" rows="3" placeholder="word1 word2 word3 ... word12/word24" data-i18n="placeholderSeed" autocomplete="off" spellcheck="false"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- TAB: LEDGER HARDWARE WALLET (NATIVE QUAI PROTOBUF + JS SCP APP INSTALLER) -->
+                    <div id="ledgerTab" class="tab-pane">
+                        <div class="ledger-intro-box">
+                            <div class="onekey-badge-row">
+                                <span class="onekey-chip onekey-chip-emerald">ASSINA QUAI NATIVO (PROTOBUF)</span>
+                                <span class="onekey-chip onekey-chip-gold">LEDGER NANO S+ / FLEX / STAX</span>
+                                <span class="onekey-chip">BIP-44 m/44'/994'/0'</span>
+                            </div>
+                            <p class="onekey-intro-desc" data-i18n="ledgerSetupDesc">
+                                Conecte sua Ledger via USB (WebHID) para instalar o aplicativo oficial beta da Quai Network (via JS SCP), restaurar seus endereços nativos m/44'/994'/0'/0/X (Principal e Passphrase) e assinar transações Quai diretamente nos botões da Ledger sem expor sua seed.
+                            </p>
+                        </div>
+
+                        <!-- STEP 1: CONNECT LEDGER -->
+                        <div class="vault-step-box">
+                            <h4 data-i18n="ledgerStep1Title">1. Conectar Ledger (WebHID)</h4>
+                            <p class="field-hint" data-i18n="ledgerConnectHint">Conecte a Ledger no USB, desbloqueie com o PIN, feche o Ledger Live e clique abaixo (Chrome/Edge/Brave).</p>
+                            <div class="ledger-btn-row" style="margin-top: 10px;">
+                                <button type="button" id="btnConnectLedger" class="btn btn-primary btn-glow">
+                                    <span class="btn-text" data-i18n="btnConnectLedger">🔌 Conectar Ledger (USB / WebHID)</span>
+                                </button>
+                                <button type="button" id="btnDisconnectLedger" class="btn btn-secondary btn-sm hidden" data-i18n="btnDisconnectLedger">Desconectar</button>
+                            </div>
+                            <div id="ledgerDeviceDetectedBox" class="vault-owner-detected hidden">
+                                <span class="preview-label" id="ledgerDeviceTitle">Ledger conectada</span>
+                                <small id="ledgerDeviceMeta" class="preview-path"></small>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: QUAI APP INSTALLER (JS SCP) -->
+                        <div id="ledgerScpBox" class="vault-step-box hidden">
+                            <h4 data-i18n="ledgerStep2Title">2. Aplicativo Quai na Ledger (Instalador JS SCP)</h4>
+                            <p class="field-hint" data-i18n="ledgerScpHint">Se o app Quai ainda não estiver instalado na sua Nano S Plus / Flex / Stax, deixe a Ledger no Dashboard (tela inicial), abra o Canal Seguro (SCP) — confirmando "Allow unsafe manager" nos botões se aparecer — e clique em Instalar App Quai.</p>
+                            <div class="ledger-btn-row" style="margin-top: 10px;">
+                                <button type="button" id="btnLedgerInitScp" class="btn btn-outline btn-sm" data-i18n="btnLedgerInitScp">🔒 Abrir Canal Seguro (SCP) e Listar Apps</button>
+                                <button type="button" id="btnLedgerInstallQuai" class="btn btn-primary btn-sm hidden" data-i18n="btnLedgerInstallQuai">⬇️ Instalar App Quai na Ledger</button>
+                                <button type="button" id="btnLedgerInstallQuaiQi" class="btn btn-qi btn-sm hidden" data-i18n="btnLedgerInstallQuaiQi">⬇️ Instalar App Quai Qi (969' + BIP-47)</button>
+                            </div>
+                            <div id="ledgerInstallProgressWrap" class="ledger-progress-wrap hidden">
+                                <div class="ledger-progress-bar">
+                                    <div id="ledgerInstallProgressFill" class="ledger-progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <small id="ledgerInstallProgressText" class="field-hint">0%</small>
+                            </div>
+                            <div id="ledgerAppsListWrap" class="ledger-apps-list hidden"></div>
+                        </div>
+
+                        <!-- STEP 3: DERIVE NATIVE QUAI ADDRESSES -->
+                        <div id="ledgerDeriveBox" class="vault-step-box hidden">
+                            <h4 data-i18n="ledgerStep3Title">3. Restaurar Endereços Quai (m/44'/994'/0')</h4>
+                            <p class="field-hint" style="margin-bottom: 10px;" data-i18n="ledgerPassphraseTip">Na Ledger, o comando é igual para ambas: quem define se é Principal ou Passphrase (25ª palavra) é o PIN (Attach to PIN) ou a Passphrase temporária ativa no aparelho. Você pode ler só a Principal, só a Passphrase, ou as duas (trocando o PIN na Ledger entre uma leitura e outra).</p>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label data-i18n="ledgerAccountLabel">Índice da Conta BIP-44 (padrão Pelagus = Conta 0):</label>
+                                <select id="ledgerAccountIndexSelect" class="form-select">
+                                    <option value="0">Account 0 — m/44'/994'/0'/0/X (Pelagus padrão)</option>
+                                    <option value="1">Account 1 — m/44'/994'/1'/0/X</option>
+                                    <option value="2">Account 2 — m/44'/994'/2'/0/X</option>
+                                    <option value="3">Account 3 — m/44'/994'/3'/0/X</option>
+                                </select>
+                            </div>
+                            <div class="onekey-checkbox-row" style="margin: 6px 0 12px 0;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ledgerVerifyOnDeviceCheck" checked>
+                                    <span data-i18n="ledgerVerifyOnDeviceLabel">Verificar endereço na tela da Ledger (Chain ID 9) ao derivar</span>
+                                </label>
+                            </div>
+                            <div class="ledger-btn-row">
+                                <button type="button" id="btnLedgerReadMain" class="btn btn-outline btn-sm" data-i18n="btnLedgerReadMain">🔑 Ler Principal (PIN 1 — sem Passphrase)</button>
+                                <button type="button" id="btnLedgerReadPassphrase" class="btn btn-outline btn-sm" data-i18n="btnLedgerReadPassphrase">🔐 Ler Passphrase (PIN 2 / 25ª palavra)</button>
+                            </div>
+                        </div>
+
+                        <!-- Live Banner, Error Box & Diagnostic Log -->
+                        <div id="ledgerLiveBanner" class="onekey-live-banner hidden">
+                            <span class="pulse-dot"></span>
+                            <span id="ledgerLiveBannerText">Conectando à Ledger...</span>
+                        </div>
+                        <div id="ledgerErrorBox" class="onekey-error-box hidden">
+                            <span class="alert-icon">❌</span>
+                            <div id="ledgerErrorText"></div>
+                        </div>
+                        <div id="ledgerDiagWrapper" class="onekey-diag-wrapper hidden">
+                            <div class="onekey-diag-header">
+                                <span data-i18n="ledgerDiagTitle">Log de Conexão (Ledger WebHID / SCP)</span>
+                                <button type="button" id="btnCopyLedgerLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
+                            </div>
+                            <pre id="ledgerDiagLog" class="onekey-diag-log"></pre>
+                        </div>
+
+                        <!-- Preview Card after reading Ledger Quai addresses -->
+                        <div id="ledgerPreviewCard" class="onekey-preview-card hidden">
+                            <div class="onekey-preview-header">
+                                <span class="onekey-device-pill" id="ledgerPreviewDevice">Ledger Nano S Plus</span>
+                                <span class="onekey-fw-pill">Quai App • Chain ID 9</span>
+                            </div>
+                            <div class="onekey-preview-item hidden" id="ledgerPreviewMainRow">
+                                <span class="preview-label" data-i18n="mainWalletBadge">Carteira Principal (sem Passphrase)</span>
+                                <code id="ledgerPreviewMainAddr" class="preview-addr">0x...</code>
+                                <small id="ledgerPreviewMainPath" class="preview-path">m/44'/994'/0'/0/0</small>
+                            </div>
+                            <div class="onekey-preview-item hidden" id="ledgerPreviewDerivedRow">
+                                <span class="preview-label" data-i18n="derivedWalletBadge">Carteira com Passphrase (25 palavras)</span>
+                                <code id="ledgerPreviewDerivedAddr" class="preview-addr">0x...</code>
+                                <small id="ledgerPreviewDerivedPath" class="preview-path">m/44'/994'/0'/0/0</small>
+                            </div>
+                            <div class="onekey-preview-actions">
+                                <button type="button" id="btnSaveLedgerWallet" class="btn btn-primary btn-glow btn-block" data-i18n="btnSaveLedgerWallet">✅ Salvar e Abrir Carteira Ledger</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: ONEKEY HARDWARE WALLET (CLASSIC 1S) -->
+                    <div id="onekeyTab" class="tab-pane">
+                        <div class="onekey-intro-box">
+                            <div class="onekey-badge-row">
+                                <span class="onekey-chip">HARDWARE WALLET</span>
+                                <span class="onekey-chip onekey-chip-cyan">ONEKEY CLASSIC 1S</span>
+                                <span class="onekey-chip">BIP-44 m/44'/994'/0'</span>
+                            </div>
+                            <p class="onekey-intro-desc" data-i18n="onekeySetupDesc">
+                                Conecte sua carteira física OneKey Classic 1S para restaurar seus endereços Quai Cyprus-1 sem nunca expor sua frase semente. Primeiro digite o PIN para obter a carteira Principal; depois digite a Passphrase aqui na Web e confirme na tela da OneKey.
+                            </p>
+                        </div>
+
+                        <div class="warning-alert onekey-firmware-alert">
+                            <span class="alert-icon">⚠️</span>
+                            <div>
+                                <strong data-i18n="onekeyFirmwareWarnTitle">Aviso sobre assinatura na OneKey Classic 1S (Chain ID 9):</strong>
+                                <p data-i18n="onekeyFirmwareWarnDesc">No firmware atual da OneKey, o Chain ID 9 ainda está mapeado como TUBQ (Ubiq) e aguarda atualização oficial da OneKey para assinar transações Quai. Você já pode restaurar, visualizar saldos em tempo real, receber QUAI, consultar histórico no QuaiScan e deixar toda a estrutura pronta para o futuro.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="onekeyTransportLabel">Modo de Conexão:</label>
+                            <div class="radio-pills">
+                                <label class="radio-pill">
+                                    <input type="radio" name="onekeyTransport" value="webusb" checked>
+                                    <span data-i18n="onekeyTransportWebUsb">🔌 USB Direto (WebUSB)</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="onekeyTransport" value="ble">
+                                    <span data-i18n="onekeyTransportBle">📶 Bluetooth (BLE)</span>
+                                </label>
+                            </div>
+                            <p class="field-hint" data-i18n="onekeyTransportHint">Use USB Direto (WebUSB) ou Bluetooth (BLE) no Chrome/Edge/Brave. No USB, feche o OneKey App/Bridge antes; no Bluetooth, ative o Bluetooth na OneKey Classic 1S e no computador.</p>
+                        </div>
+
+                        <div class="onekey-checkbox-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="onekeyIncludePassphrase" checked>
+                                <span data-i18n="onekeyIncludePassphraseLabel">Restaurar também carteira com Passphrase (25ª palavra) — digitar na Web e confirmar na OneKey 1S</span>
+                            </label>
+                        </div>
+
+                        <!-- 4-Step Live Progress -->
+                        <div id="onekeyStepTracker" class="onekey-steps">
+                            <div class="onekey-step" data-step="1">
+                                <span class="step-num">1</span>
+                                <span class="step-label" data-i18n="onekeyStep1">Conectar USB/BLE</span>
+                            </div>
+                            <div class="onekey-step" data-step="2">
+                                <span class="step-num">2</span>
+                                <span class="step-label" data-i18n="onekeyStep2">PIN &amp; Principal</span>
+                            </div>
+                            <div class="onekey-step" data-step="3">
+                                <span class="step-num">3</span>
+                                <span class="step-label" data-i18n="onekeyStep3">Passphrase (Web ➔ 1S)</span>
+                            </div>
+                            <div class="onekey-step" data-step="4">
+                                <span class="step-num">4</span>
+                                <span class="step-label" data-i18n="onekeyStep4">Pronto</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Device Prompt Banner -->
+                        <div id="onekeyLiveBanner" class="onekey-live-banner hidden">
+                            <span class="pulse-dot"></span>
+                            <span id="onekeyLiveBannerText">Aguardando interação na OneKey Classic 1S...</span>
+                        </div>
+
+                        <!-- Inline Error Box -->
+                        <div id="onekeyErrorBox" class="onekey-error-box hidden">
+                            <span class="alert-icon">❌</span>
+                            <div id="onekeyErrorText"></div>
+                        </div>
+
+                        <!-- Connect Button -->
+                        <div class="onekey-connect-actions">
+                            <button type="button" id="btnConnectOneKey" class="btn btn-primary btn-glow btn-block">
+                                <span class="btn-text" data-i18n="btnConnectOneKey">🔌 Conectar OneKey Classic 1S</span>
+                            </button>
+                        </div>
+
+                        <!-- Live USB / Bluetooth Diagnostic Log -->
+                        <div id="onekeyDiagWrapper" class="onekey-diag-wrapper hidden">
+                            <div class="onekey-diag-header">
+                                <span data-i18n="onekeyDiagTitle">Log de Conexão (USB / Bluetooth)</span>
+                                <button type="button" id="btnCopyOneKeyLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
+                            </div>
+                            <pre id="onekeyDiagLog" class="onekey-diag-log"></pre>
+                        </div>
+
+                        <!-- Preview Card after reading OneKey public keys -->
+                        <div id="onekeyPreviewCard" class="onekey-preview-card hidden">
+                            <div class="onekey-preview-header">
+                                <span class="onekey-device-pill" id="onekeyPreviewDevice">OneKey Classic 1S</span>
+                                <span class="onekey-fw-pill" id="onekeyPreviewFw">FW v-</span>
+                            </div>
+                            <div class="onekey-preview-item">
+                                <span class="preview-label" data-i18n="mainWalletBadge">Carteira Principal (sem Passphrase)</span>
+                                <code id="onekeyPreviewMainAddr" class="preview-addr">0x...</code>
+                                <small id="onekeyPreviewMainPath" class="preview-path">m/44'/994'/0'/0/0</small>
+                            </div>
+                            <div class="onekey-preview-item" id="onekeyPreviewDerivedRow">
+                                <span class="preview-label" data-i18n="derivedWalletBadge">Carteira com Passphrase (25 palavras)</span>
+                                <code id="onekeyPreviewDerivedAddr" class="preview-addr">0x...</code>
+                                <small id="onekeyPreviewDerivedPath" class="preview-path">m/44'/994'/0'/0/0</small>
+                            </div>
+                            <div id="onekeyPreviewSkippedNote" class="field-hint hidden"></div>
+                            <div class="onekey-preview-actions">
+                                <button type="button" id="btnRetryOneKey" class="btn btn-secondary btn-sm" data-i18n="btnReconnectOneKey">Ler Novamente</button>
+                                <button type="button" id="btnSaveOneKeyWallet" class="btn btn-primary btn-glow" data-i18n="btnSaveOneKeyWallet">✅ Salvar e Abrir Carteira OneKey</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: ONEKEY SMART CONTRACT VAULT (SIGN & SEND TODAY!) -->
+                    <div id="vaultTab" class="tab-pane">
+                        <div class="vault-intro-box">
+                            <div class="onekey-badge-row">
+                                <span class="onekey-chip onekey-chip-emerald">ASSINA &amp; ENVIA HOJE</span>
+                                <span class="onekey-chip onekey-chip-cyan">ONEKEY CLASSIC 1S</span>
+                                <span class="onekey-chip">EIP-191 m/44'/60'/0'/0/0</span>
+                            </div>
+                            <p class="onekey-intro-desc" data-i18n="vaultSetupDesc">
+                                Crie ou restaure um Cofre Smart Contract na Quai Cyprus-1 controlado exclusivamente pela sua OneKey Classic 1S. Sua OneKey assina mensagens legíveis (endereço destino e valor no visor, sem Forbidden key path e sem TUBQ) e uma carteira Relayer local separada paga apenas o gás.
+                            </p>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="vaultActionLabel">O que deseja fazer?</label>
+                            <div class="radio-pills">
+                                <label class="radio-pill">
+                                    <input type="radio" name="vaultSetupAction" value="create_vault" checked>
+                                    <span data-i18n="vaultActionCreate">🆕 Criar Novo Cofre</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="vaultSetupAction" value="restore_vault">
+                                    <span data-i18n="vaultActionRestore">♻️ Restaurar Cofre Existente</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- STEP 1: READ ONEKEY OWNER ADDRESS (m/44'/60'/0'/0/0) -->
+                        <div class="vault-step-box">
+                            <h4 data-i18n="vaultStep1Title">1. Dono do Cofre (OneKey Classic 1S)</h4>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <div class="radio-pills">
+                                    <label class="radio-pill">
+                                        <input type="radio" name="vaultOneKeyTransport" value="webusb" checked>
+                                        <span data-i18n="onekeyTransportWebUsb">🔌 USB Direto (WebUSB)</span>
+                                    </label>
+                                    <label class="radio-pill">
+                                        <input type="radio" name="vaultOneKeyTransport" value="ble">
+                                        <span data-i18n="onekeyTransportBle">📶 Bluetooth (BLE)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="onekey-checkbox-row" style="margin: 8px 0 12px 0;">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="vaultUsePassphraseCheck">
+                                    <span data-i18n="vaultUsePassphraseLabel">Usar carteira com Passphrase (25ª palavra) da OneKey como dono do Cofre</span>
+                                </label>
+                            </div>
+                            <button type="button" id="btnReadVaultOwner" class="btn btn-outline btn-block">
+                                <span class="btn-text" data-i18n="btnReadVaultOwner">🔌 Ler Endereço Dono na OneKey Classic 1S</span>
+                            </button>
+
+                            <div id="vaultOwnerLiveBanner" class="onekey-live-banner hidden">
+                                <span class="pulse-dot"></span>
+                                <span id="vaultOwnerLiveBannerText">Conectando à OneKey Classic 1S...</span>
+                            </div>
+                            <div id="vaultOwnerErrorBox" class="onekey-error-box hidden">
+                                <span class="alert-icon">❌</span>
+                                <div id="vaultOwnerErrorText"></div>
+                            </div>
+                            <div id="vaultOwnerDetectedBox" class="vault-owner-detected hidden">
+                                <span class="preview-label" data-i18n="vaultOwnerDetectedLabel">✅ Endereço Dono OneKey (m/44'/60'/0'/0/0):</span>
+                                <code id="vaultOwnerAddressDisplay" class="preview-addr">0x...</code>
+                                <small id="vaultOwnerMetaDisplay" class="preview-path"></small>
+                            </div>
+                        </div>
+
+                        <!-- OPTIONAL: EXISTING VAULT CONTRACT ADDRESS (when restoring) -->
+                        <div id="vaultExistingGroup" class="vault-step-box hidden">
+                            <h4 data-i18n="vaultExistingTitle">Endereço do Contrato Cofre Existente (Cyprus-1)</h4>
+                            <p class="field-hint" data-i18n="vaultExistingHint">Cole o endereço 0x00... do contrato QuaiOneKeyVault já implantado. Vamos verificar na blockchain que sua OneKey é o dono.</p>
+                            <input type="text" id="vaultExistingAddressInput" class="form-control" placeholder="0x00..." autocomplete="off" spellcheck="false">
+                        </div>
+
+                        <!-- STEP 2: DEDICATED GAS RELAYER WALLET -->
+                        <div class="vault-step-box">
+                            <h4 data-i18n="vaultStep2Title">2. Carteira Relayer (Somente Gás — Seed Separada)</h4>
+                            <div class="warning-alert" style="margin: 8px 0 12px 0;">
+                                <span class="alert-icon">🛡️</span>
+                                <div>
+                                    <strong data-i18n="vaultRelayerWarnTitle">NUNCA use a seed da sua OneKey aqui!</strong>
+                                    <p data-i18n="vaultRelayerWarnDesc">Esta carteira local guarda apenas um troco (ex.: 0,5 QUAI) para pagar taxas de gás na Quai Cyprus-1 e retransmitir suas assinaturas da OneKey.</p>
+                                </div>
+                            </div>
+                            <div class="radio-pills" style="margin-bottom: 12px;">
+                                <label class="radio-pill">
+                                    <input type="radio" name="vaultRelayerMode" value="create" checked>
+                                    <span data-i18n="vaultRelayerCreate">Gerar Nova Seed Relayer (12 palavras)</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="vaultRelayerMode" value="restore">
+                                    <span data-i18n="vaultRelayerRestore">Importar Seed Relayer</span>
+                                </label>
+                            </div>
+                            <div id="vaultRelayerSeedGroup" class="form-group hidden">
+                                <label data-i18n="vaultRelayerSeedLabel">Seed da Carteira Relayer (12 ou 24 palavras):</label>
+                                <textarea id="vaultRelayerSeedInput" class="form-control" rows="2" placeholder="palavra1 palavra2 ..." data-i18n="placeholderSeed" autocomplete="off" spellcheck="false"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="vaultRelayerPwdLabel">Senha local para criptografar a Carteira Relayer (mín. 6 caracteres):</label>
+                                <input type="password" id="vaultPasswordInput" class="form-control" placeholder="Senha forte da carteira" data-i18n="placeholderStrongPassword" autocomplete="new-password">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label data-i18n="confirmPasswordLabel">Confirme a Senha:</label>
+                                <input type="password" id="vaultPasswordConfirmInput" class="form-control" placeholder="Repita a senha" data-i18n="placeholderRepeatPassword">
+                            </div>
+                        </div>
+
+                        <div class="setup-actions" style="margin-top: 16px;">
+                            <button type="button" id="btnExecuteVaultSetup" class="btn btn-primary btn-glow btn-block">
+                                <span class="btn-text" data-i18n="btnFinishVaultSetup">🛡️ Concluir Configuração do Cofre OneKey</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SOFTWARE-ONLY SETUP FIELDS -->
+                    <div id="softwareSetupFields">
+                        <!-- BIP-39 PASSPHRASE (25th word) -->
+                        <div class="bip39-section hud-box-inner">
+                            <div class="bip39-header">
+                                <div>
+                                    <label class="bip39-title" data-i18n="bip39Label">Senha BIP-39 (Passphrase - 25 palavras):</label>
+                                    <p class="bip39-desc" data-i18n="bip39Desc">Opcional. Gera uma segunda carteira com Passphrase (25 palavras), mantendo sua carteira principal (sem Passphrase) intacta.</p>
+                                </div>
+                            </div>
+                            <input type="password" id="setupBip39Input" class="form-control" placeholder="Senha BIP-39 adicional (opcional)" data-i18n="placeholderBip39Optional" autocomplete="new-password">
+                        </div>
+
+                        <!-- ENCRYPTION PASSWORD -->
+                        <div class="encryption-section">
+                            <div class="form-group">
+                                <label data-i18n="walletPasswordLabel">Crie uma Senha para Criptografar a Carteira:</label>
+                                <p class="field-hint" data-i18n="walletPasswordHint">Esta senha criptografa seus dados localmente via AES-256-GCM e PBKDF2 (200.000 iterações). Não a perca!</p>
+                                <input type="password" id="setupPasswordInput" class="form-control" placeholder="Senha forte da carteira" data-i18n="placeholderStrongPassword" autocomplete="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="confirmPasswordLabel">Confirme a Senha:</label>
+                                <input type="password" id="setupPasswordConfirmInput" class="form-control" placeholder="Repita a senha" data-i18n="placeholderRepeatPassword">
+                            </div>
+                        </div>
+
+                        <!-- SUBMIT BUTTON -->
+                        <div class="setup-actions">
+                            <button id="btnExecuteSetup" class="btn btn-primary btn-glow btn-block">
+                                <span class="btn-text" data-i18n="btnFinishSetup">Concluir Configuração</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: DASHBOARD (When wallet is configured) -->
+            <section id="dashboardSection" class="view-section hidden">
+
+                <!-- LEDGER NATIVE HARDWARE WALLET BANNER (visible only in ledger mode) -->
+                <div id="ledgerDashboardBanner" class="onekey-dashboard-banner ledger-dashboard-banner hud-box hidden">
+                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                    <div class="onekey-banner-left">
+                        <div class="onekey-banner-title-row">
+                            <span class="onekey-chip onekey-chip-emerald">🔐 LEDGER NATIVO (QUAI PROTOBUF)</span>
+                            <span id="ledgerBannerDeviceInfo" class="onekey-chip onekey-chip-gold">Nano S Plus</span>
+                        </div>
+                        <p class="onekey-banner-desc" data-i18n="ledgerDashboardNote">
+                            Modo Ledger nativo ativo (chaves privadas nunca saem do chip seguro). Transações Quai (Chain ID 9, m/44'/994'/0'/0/X) são assinadas diretamente no aplicativo Quai da sua Ledger via WebHID.
+                        </p>
+                    </div>
+                    <div class="onekey-banner-actions">
+                        <button type="button" id="btnLinkLedgerPassphrase" class="btn btn-outline btn-sm hidden" data-i18n="btnLinkLedgerPassphrase">
+                            🔑 Vincular Passphrase (Ledger)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ONEKEY HARDWARE WALLET BANNER (visible only in OneKey mode) -->
+                <div id="onekeyDashboardBanner" class="onekey-dashboard-banner hud-box hidden">
+                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                    <div class="onekey-banner-left">
+                        <div class="onekey-banner-title-row">
+                            <span class="onekey-chip onekey-chip-cyan">🔌 ONEKEY HARDWARE WALLET</span>
+                            <span id="onekeyBannerDeviceInfo" class="onekey-chip">Classic 1S</span>
+                        </div>
+                        <p class="onekey-banner-desc" data-i18n="onekeyDashboardNote">
+                            Modo carteira física ativo (chaves privadas nunca saem da OneKey). Saldos, recebimento (QR) e histórico QuaiScan estão ativos. A assinatura de transações Quai (Chain ID 9) está preparada para quando a OneKey atualizar o firmware (atualmente Chain ID 9 = TUBQ).
+                        </p>
+                    </div>
+                    <div class="onekey-banner-actions">
+                        <button type="button" id="btnLinkOneKeyPassphrase" class="btn btn-outline btn-sm hidden" data-i18n="btnLinkOneKeyPassphrase">
+                            🔑 Vincular Passphrase (1S)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ONEKEY SMART CONTRACT VAULT BANNER (visible only in onekey-vault mode) -->
+                <div id="vaultDashboardBanner" class="onekey-dashboard-banner vault-dashboard-banner hud-box hidden">
+                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                    <div class="onekey-banner-left" style="flex: 1;">
+                        <div class="onekey-banner-title-row">
+                            <span class="onekey-chip onekey-chip-emerald">🛡️ COFRE ONEKEY ATIVO (ASSINA HOJE)</span>
+                            <span id="vaultBannerOwnerInfo" class="onekey-chip onekey-chip-cyan">Owner: 0x...</span>
+                        </div>
+                        <p id="vaultBannerDesc" class="onekey-banner-desc" data-i18n="vaultDashboardActiveNote">
+                            Sua OneKey Classic 1S controla o Cofre Smart Contract na Cyprus-1 via assinatura legível EIP-191 (m/44'/60'/0'/0/0). A Carteira Principal atua apenas como Relayer de gás.
+                        </p>
+
+                        <!-- Shown while Vault contract has NOT been deployed yet -->
+                        <div id="vaultPendingDeployBox" class="vault-pending-deploy hidden">
+                            <p class="field-hint" style="color: #ffd57a; margin-bottom: 10px;" data-i18n="vaultDeployInstruction">
+                                🚀 Passo final: envie um pequeno saldo de gás (ex.: 0,2 a 0,5 QUAI) para sua Carteira Relayer abaixo e clique em Implantar Cofre na Quai Cyprus-1 (ou vincule um Cofre existente).
+                            </p>
+                            <div class="vault-deploy-controls">
+                                <button type="button" id="btnDeployVault" class="btn btn-primary btn-glow btn-sm" data-i18n="btnDeployVault">
+                                    🚀 Implantar Cofre OneKey na Cyprus-1
+                                </button>
+                                <div class="input-with-button" style="flex: 1; min-width: 240px;">
+                                    <input type="text" id="vaultAttachAddressInput" class="form-control" placeholder="Ou cole endereço 0x00... de Cofre existente" data-i18n="placeholderAttachVault" spellcheck="false">
+                                    <button type="button" id="btnAttachVault" class="btn btn-secondary btn-sm" data-i18n="btnAttachVault">Vincular</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LEDGER SWITCHER (PELAGUS STYLE: QUAI EVM vs Qi UTXO) -->
+                <div class="ledger-switcher-bar hud-box" role="tablist" aria-label="Quai / Qi Ledger">
+                    <button type="button" id="btnSwitchLedgerQuai" class="ledger-switch-btn active" data-ledger="quai">
+                        <span class="ledger-dot ledger-dot-quai"></span>
+                        <span class="ledger-btn-title">QUAI</span>
+                        <span class="ledger-btn-sub" data-i18n="ledgerQuaiSub">Conta EVM</span>
+                    </button>
+                    <button type="button" id="btnSwitchLedgerQi" class="ledger-switch-btn" data-ledger="qi">
+                        <span class="ledger-dot ledger-dot-qi"></span>
+                        <span class="ledger-btn-title">Qi</span>
+                        <span class="ledger-btn-sub" data-i18n="ledgerQiSub">UTXO • Energia</span>
+                        <span id="qiLedgerTabPill" class="ledger-tab-pill">0 Qi</span>
+                    </button>
+                </div>
+
+                <!-- QUAI EVM LEDGER VIEW -->
+                <div id="quaiLedgerView">
+                <!-- TOP STATS, CENTERED ACTIONS & RIGHT QUAI PRICE CARD -->
+                <div class="dashboard-header-bar hud-box">
+                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+
+                    <div class="total-balance-card">
+                        <span class="label" data-i18n="totalBalanceLabel">Saldo Total Estimado</span>
+                        <div class="balance-row">
+                            <span id="totalBalanceVal" class="big-balance">0</span>
+                            <span class="currency">QUAI</span>
+                            <button id="btnRefreshBalances" class="btn-refresh" type="button" title="Atualizar Saldos" data-i18n-title="titleRefreshBalances" aria-label="Atualizar Saldos">
+                                <svg class="refresh-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                    <path d="M16 16h5v5"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="totalBalanceFiat" class="hero-fiat-estimate hidden">≈ $0.00 USD</div>
+                        <div class="hero-meta-row">
+                            <span class="network-badge-pill">
+                                <span class="pulse-dot"></span> Quai Cyprus-1 (Chain ID: 9)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="quick-nav-actions">
+                        <button id="btnOpenSendModal" class="btn btn-primary btn-glow">
+                            <span class="btn-icon">↗</span>
+                            <span data-i18n="btnSendQuai">Enviar QUAI</span>
+                        </button>
+                        <button id="btnQuickTransfer" class="btn btn-outline" data-i18n="btnTransferDerived">
+                            ⇄ Entre Carteiras
+                        </button>
+                    </div>
+
+                    <div id="heroPriceCard" class="hero-price-card">
+                        <div class="hero-price-top">
+                            <span class="hero-price-label">
+                                <span class="hud-price-dot"></span>
+                                <span data-i18n="quaiPriceCardTitle">COTAÇÃO QUAI</span>
+                            </span>
+                            <button type="button" id="heroQuaiPricePill" class="hero-price-refresh" title="Cotação QUAI em tempo real (USD / BRL)" data-i18n-title="titleHeroQuaiPrice" aria-label="Atualizar Cotação">↻</button>
+                        </div>
+                        <div class="hero-price-main-row">
+                            <strong id="heroQuaiPriceUsd" class="hero-price-usd">$—</strong>
+                            <span id="heroQuaiPriceChange" class="price-pill-change hidden">0.00%</span>
+                        </div>
+                        <div class="hero-price-sub-row">
+                            <span id="heroQuaiPriceBrl" class="price-pill-brl">R$ —</span>
+                            <span id="heroQuaiRpcRate" class="hero-price-rpc hidden">RPC: 1 QUAI ≈ — Qi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WALLET ACCOUNTS CARDS (Main & Derived) -->
+                <div class="wallets-grid">
+                    
+                    <!-- MAIN WALLET CARD -->
+                    <div class="wallet-card main-wallet-card hud-box">
+                        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="card-ambient-glow red-glow"></div>
+                        
+                        <div class="wallet-card-header">
+                            <div class="wallet-title-area">
+                                <span class="wallet-badge main-badge" data-i18n="mainWalletBadge">Carteira Principal (sem Passphrase)</span>
+                                <span class="tag-zone">Cyprus-1 Shard</span>
+                            </div>
+                            <div class="card-balance">
+                                <span id="mainBalanceVal" class="amount">0</span>
+                                <span class="unit">QUAI</span>
+                                <div id="mainBalanceFiat" class="card-fiat-estimate hidden">≈ $0.00</div>
+                            </div>
+                        </div>
+
+                        <div class="address-box">
+                            <span class="address-label" data-i18n="addressLabel">Endereço Público:</span>
+                            <div class="address-content">
+                                <code id="mainAddressText" class="address-code">0x...</code>
+                                <div class="address-actions">
+                                    <button class="btn-icon-tiny copy-btn" data-target="mainAddressText" title="Copiar Endereço" data-i18n-title="titleCopyAddress">📋</button>
+                                    <button class="btn-icon-tiny qr-btn" data-address="main" title="QR Code">📱</button>
+                                    <a id="mainExplorerLink" href="#" target="_blank" class="btn-icon-tiny" title="Ver no QuaiScan" data-i18n-title="titleViewExplorer">↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wallet-card-footer">
+                            <button class="btn btn-secondary btn-sm send-from-btn" data-source="main" data-i18n="btnSendFromMain">
+                                Enviar (sem Passphrase)
+                            </button>
+                            <button class="btn btn-ghost btn-sm send-to-derived-btn" data-i18n="btnSendToDerived">
+                                Enviar p/ 25 Palavras ➔
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DERIVED WALLET CARD (BIP-39) -->
+                    <div class="wallet-card derived-wallet-card hud-box">
+                        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="card-ambient-glow cyan-glow"></div>
+
+                        <div class="wallet-card-header">
+                            <div class="wallet-title-area">
+                                <span class="wallet-badge derived-badge" data-i18n="derivedWalletBadge">Carteira com Passphrase (25 palavras)</span>
+                                <span class="tag-zone">Cyprus-1 Shard</span>
+                            </div>
+                            <div class="card-balance">
+                                <span id="derivedBalanceVal" class="amount">0</span>
+                                <span class="unit">QUAI</span>
+                                <div id="derivedBalanceFiat" class="card-fiat-estimate hidden">≈ $0.00</div>
+                            </div>
+                        </div>
+
+                        <div class="address-box">
+                            <span class="address-label" data-i18n="addressLabel">Endereço Público:</span>
+                            <div class="address-content">
+                                <code id="derivedAddressText" class="address-code">0x...</code>
+                                <div class="address-actions">
+                                    <button class="btn-icon-tiny copy-btn" data-target="derivedAddressText" title="Copiar Endereço" data-i18n-title="titleCopyAddress">📋</button>
+                                    <button class="btn-icon-tiny qr-btn" data-address="derived" title="QR Code">📱</button>
+                                    <a id="derivedExplorerLink" href="#" target="_blank" class="btn-icon-tiny" title="Ver no QuaiScan" data-i18n-title="titleViewExplorer">↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wallet-card-footer">
+                            <button class="btn btn-secondary btn-sm send-from-btn" data-source="derived" data-i18n="btnSendFromDerived">
+                                Enviar (com Passphrase)
+                            </button>
+                            <span class="protection-tag" title="Protegida por Passphrase (25 palavras)" data-i18n="protectionTag" data-i18n-title="protectionTagTitle">🔐 Passphrase (25 palavras)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TRANSACTIONS HISTORY SECTION -->
+                <div class="transactions-container hud-box">
+                    <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                    
+                    <div class="transactions-header">
+                        <div class="tx-title-group">
+                            <h3 data-i18n="txHistoryTitle">Histórico de Transações</h3>
+                            <span class="tx-source-tag" id="txSourceIndicator">Carteira Principal (sem Passphrase)</span>
+                        </div>
+
+                        <div class="tx-controls">
+                            <!-- Switch target wallet -->
+                            <div class="button-group">
+                                <button id="txTargetMainBtn" class="filter-btn active" data-i18n="mainWalletShort">Sem Passphrase</button>
+                                <button id="txTargetDerivedBtn" class="filter-btn" data-i18n="derivedWalletShort">Com Passphrase (25)</button>
+                            </div>
+
+                            <!-- Filter type -->
+                            <div class="select-wrapper">
+                                <select id="txTypeFilter" class="form-select">
+                                    <option value="all" data-i18n="filterAll">Todas as transações</option>
+                                    <option value="received" data-i18n="filterReceived">Recebidas</option>
+                                    <option value="sent" data-i18n="filterSent">Enviadas</option>
+                                </select>
+                            </div>
+
+                            <button id="btnRefreshTx" class="btn-refresh btn-refresh-sm" type="button" title="Recarregar Transações" data-i18n-title="titleRefreshTx" aria-label="Recarregar Transações">
+                                <svg class="refresh-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                    <path d="M16 16h5v5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Table / List -->
+                    <div class="tx-table-wrapper">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="thType">Tipo</th>
+                                    <th data-i18n="thHash">Hash / Bloco</th>
+                                    <th data-i18n="thAddress">Endereço</th>
+                                    <th data-i18n="thValue">Valor</th>
+                                    <th data-i18n="thDate">Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="txTableBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state" data-i18n="loadingTx">Carregando transações do QuaiScan...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                </div><!-- /#quaiLedgerView -->
+
+                <!-- ============================================== -->
+                <!-- QI UTXO LEDGER VIEW (PELAGUS 1.0 COMPATIBLE)   -->
+                <!-- ============================================== -->
+                <div id="qiLedgerView" class="hidden">
+
+                    <!-- QI TOP STATS & QUICK ACTIONS BAR -->
+                    <div class="dashboard-header-bar qi-header-bar hud-box">
+                        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+
+                        <div class="total-balance-card">
+                            <span id="qiHeroBalanceLabel" class="label" data-i18n="qiSpendableLabel">Saldo Qi Disponível (Spendable)</span>
+                            <div class="balance-row">
+                                <span id="qiSpendableVal" class="big-balance qi-balance-accent">0</span>
+                                <span id="qiHeroCurrency" class="currency qi-currency">Qi</span>
+                                <button id="btnQiSync" class="btn-refresh" type="button" title="Sincronizar Qi UTXOs" data-i18n-title="titleQiSync" aria-label="Sincronizar Qi">
+                                    <svg class="refresh-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                        <path d="M3 3v5h5"/>
+                                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                        <path d="M16 16h5v5"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="qiNativeStatsRow" class="qi-sub-balances-row">
+                                <span class="qi-stat-pill">
+                                    🔒 <span data-i18n="qiLockedLabel">Bloqueado:</span> <strong id="qiLockedVal">0</strong> Qi
+                                </span>
+                                <span class="qi-stat-pill">
+                                    🧱 <span data-i18n="qiUtxosLabel">UTXOs:</span> <strong id="qiUtxoCountVal">0</strong>
+                                </span>
+                                <span class="qi-stat-pill" id="qiLastSyncPill">
+                                    ⏱ <span id="qiLastSyncText" data-i18n="qiNeverSynced">Não sincronizado</span>
+                                </span>
+                            </div>
+                            <div id="qiLedgerOnlyStatsRow" class="qi-sub-balances-row hidden">
+                                <span class="qi-stat-pill qi-stat-pill-emerald">
+                                    🔐 <span data-i18n="wqiLedgerReadyChip">100% LEDGER VIA wQI (ZERO SEED NO PC)</span>
+                                </span>
+                                <span class="qi-stat-pill">
+                                    ⚡ m/44'/994' • QRC-20 1:1 Qi
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="quick-nav-actions qi-quick-actions">
+                            <button type="button" id="btnOpenWqiSendTop" class="btn btn-qi">
+                                <span class="btn-icon">↗</span>
+                                <span data-i18n="btnSendWqi">Enviar wQI</span>
+                            </button>
+                            <button type="button" id="btnOpenQiSend" class="btn btn-outline btn-sm">
+                                <span class="btn-icon">◈</span>
+                                <span data-i18n="btnSendQi">Enviar Qi</span>
+                            </button>
+                            <button type="button" id="btnOpenQiConvert" class="btn btn-primary btn-glow">
+                                <span data-i18n="btnConvertQuaiQi">⇄ Converter QUAI ⇄ Qi</span>
+                            </button>
+                            <button type="button" id="btnOpenQiWrap" class="btn btn-outline btn-sm" data-i18n="btnWrapUnwrapWqi">
+                                🎁 Wrap / Unwrap wQI
+                            </button>
+                            <button type="button" id="btnQiFullScan" class="btn btn-secondary btn-sm" data-i18n="btnQiFullScan">
+                                🔍 Scan Completo
+                            </button>
+                            <button type="button" id="btnQiAggregate" class="btn btn-ghost btn-sm" data-i18n="btnQiAggregate">
+                                🧩 Agregar UTXOs
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LEDGER NATIVE QI ("Quai Qi" APP) SETUP CARD — visible in Ledger mode before linking -->
+                    <div id="ledgerQiSetupCard" class="onekey-dashboard-banner ledger-dashboard-banner hud-box hidden" style="margin-bottom: 18px; flex-direction: column; align-items: stretch; gap: 12px;">
+                        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="onekey-banner-left" style="width: 100%;">
+                            <div class="onekey-banner-title-row">
+                                <span class="onekey-chip onekey-chip-emerald" data-i18n="ledgerQiSetupTitle">🔐 Qi Nativo 100% na Ledger (Nosso App "Quai Qi")</span>
+                                <span class="onekey-chip onekey-chip-gold" data-i18n="ledgerQiSetupChip">ZERO SEED NO PC • m/44'/969' + BIP-47</span>
+                            </div>
+                            <p class="onekey-banner-desc" data-i18n="ledgerQiSetupDesc">
+                                Instale nosso aplicativo independente "Quai Qi" lado a lado com o app Quai (sem mexer no app Quai EVM!) para gerar seu Payment Code BIP-47 (PM8T...), endereços Qi (m/44'/969') e assinar transações Qi (Schnorr &amp; MuSig2) 100% dentro do chip seguro da Ledger!
+                            </p>
+                        </div>
+                        <div class="ledger-btn-row" style="flex-wrap: wrap; gap: 8px;">
+                            <button type="button" id="btnInstallQuaiQiFromDash" class="btn btn-qi btn-sm" data-i18n="btnInstallQuaiQiFromDash">⬇️ Instalar App "Quai Qi" na Ledger (SCP)</button>
+                            <button type="button" id="btnLinkLedgerQiMain" class="btn btn-primary btn-glow btn-sm" data-i18n="btnLinkLedgerQiMain">🔐 Ler Qi Nativo na Ledger (PIN 1 — Principal)</button>
+                            <button type="button" id="btnLinkLedgerQiDerived" class="btn btn-outline btn-sm" data-i18n="btnLinkLedgerQiDerived">🔐 Ler Qi Passphrase (PIN 2 — 25ª palavra)</button>
+                        </div>
+                        <div id="dashLedgerQiProgWrap" class="ledger-progress-wrap hidden">
+                            <div class="ledger-progress-bar">
+                                <div id="dashLedgerQiProgFill" class="ledger-progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <small id="dashLedgerQiProgText" class="field-hint">0%</small>
+                        </div>
+                        <div id="dashLedgerQiBanner" class="onekey-live-banner hidden">
+                            <span class="pulse-dot"></span>
+                            <span id="dashLedgerQiBannerText">Conectando à Ledger via WebHID...</span>
+                        </div>
+                    </div>
+
+                    <!-- QI IDENTITY & WRAPPED QI GRID -->
+                    <div id="qiCardsGrid" class="wallets-grid">
+                        <!-- CARD 1: WRAPPED QI (wQI — QRC-20 ON EVM — 100% LEDGER READY) -->
+                        <div id="wqiWalletCard" class="wallet-card wqi-wallet-card hud-box">
+                            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                            <div class="card-ambient-glow qi-glow"></div>
+
+                            <div class="wallet-card-header">
+                                <div class="wallet-title-area">
+                                    <span class="wallet-badge qi-badge" data-i18n="wqiCardBadge">Wrapped Qi (wQI • QRC-20 EVM)</span>
+                                    <span class="tag-zone" id="wqiLedgerZoneTag">100% Ledger • DeFi / DEX • 1:1 Qi</span>
+                                </div>
+                                <div class="card-balance">
+                                    <span id="wqiTotalVal" class="amount qi-balance-accent">0</span>
+                                    <span class="unit">wQI</span>
+                                </div>
+                            </div>
+
+                            <!-- Visible Receive Addresses for wQI (Same 0x00... Ledger/QUAI addresses) -->
+                            <div id="wqiMainAddrBox" class="address-box">
+                                <div class="wqi-addr-header-row">
+                                    <span class="address-label" data-i18n="wqiMainReceiveLabel">Receber wQI — Carteira Principal (PIN 1):</span>
+                                    <strong id="wqiMainBalanceVal" class="qi-balance-accent">0 wQI</strong>
+                                </div>
+                                <div class="address-content">
+                                    <code id="wqiMainAddressText" class="address-code">0x...</code>
+                                    <div class="address-actions">
+                                        <button type="button" class="btn-icon-tiny copy-btn" data-target="wqiMainAddressText" title="Copiar Endereço" data-i18n-title="titleCopyAddress">📋</button>
+                                        <button type="button" id="btnQrWqiMain" class="btn-icon-tiny" title="Receber wQI (QR Principal)" data-i18n-title="titleReceiveWqiMain">📱</button>
+                                        <a id="wqiMainExplorerLink" href="#" target="_blank" rel="noopener" class="btn-icon-tiny" title="Ver no QuaiScan" data-i18n-title="titleViewExplorer">↗</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="wqiDerivedRow" class="address-box" style="margin-top: 10px;">
+                                <div class="wqi-addr-header-row">
+                                    <span class="address-label" data-i18n="wqiDerivedReceiveLabel">Receber wQI — Passphrase 25 Palavras (PIN 2):</span>
+                                    <strong id="wqiDerivedBalanceVal" class="qi-balance-accent">0 wQI</strong>
+                                </div>
+                                <div class="address-content">
+                                    <code id="wqiDerivedAddressText" class="address-code">0x...</code>
+                                    <div class="address-actions">
+                                        <button type="button" class="btn-icon-tiny copy-btn" data-target="wqiDerivedAddressText" title="Copiar Endereço" data-i18n-title="titleCopyAddress">📋</button>
+                                        <button type="button" id="btnQrWqiDerived" class="btn-icon-tiny" title="Receber wQI (QR 25 Palavras)" data-i18n-title="titleReceiveWqiDerived">📱</button>
+                                        <a id="wqiDerivedExplorerLink" href="#" target="_blank" rel="noopener" class="btn-icon-tiny" title="Ver no QuaiScan" data-i18n-title="titleViewExplorer">↗</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="wqi-breakdown hidden" id="wqiPendingDepositRow" style="margin-top: 10px;">
+                                <div class="wqi-row wqi-deposit-row" style="margin-top: 0; padding-top: 0; border-top: none;">
+                                    <span class="wqi-deposit-text">✨ <span data-i18n="wqiPendingDepositLabel">Depósito wQI pendente para resgate:</span> <strong id="wqiPendingDepositVal">0 wQI</strong></span>
+                                    <button type="button" id="btnClaimWqiDeposit" class="btn btn-qi btn-xs" data-i18n="btnClaimWqi">Resgatar wQI</button>
+                                </div>
+                            </div>
+
+                            <div class="address-box" style="margin-top: 10px;">
+                                <span class="address-label" data-i18n="wqiContractLabel">Contrato Oficial wQI (Pelagus Mainnet):</span>
+                                <div class="address-content">
+                                    <code id="wqiContractAddrText" class="address-code">0x002b2596EcF05C93a31ff916E8b456DF6C77c750</code>
+                                    <div class="address-actions">
+                                        <button type="button" class="btn-icon-tiny copy-btn" data-target="wqiContractAddrText" title="Copiar Endereço" data-i18n-title="titleCopyAddress">📋</button>
+                                        <a href="https://quaiscan.io/address/0x002b2596EcF05C93a31ff916E8b456DF6C77c750" target="_blank" rel="noopener" class="btn-icon-tiny" title="Ver no QuaiScan" data-i18n-title="titleViewExplorer">↗</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="wallet-card-footer" style="flex-wrap: wrap; gap: 8px;">
+                                <button type="button" id="btnOpenWqiSendCard" class="btn btn-qi btn-sm" data-i18n="btnSendWqi">↗ Enviar wQI</button>
+                                <button type="button" id="btnQuickWrapQi" class="btn btn-secondary btn-sm" data-i18n="btnQuickWrapQi">🎁 Wrap Qi ➔ wQI</button>
+                                <button type="button" id="btnQuickUnwrapWqi" class="btn btn-outline btn-sm" data-i18n="btnQuickUnwrapWqi">📤 Unwrap wQI ➔ Qi</button>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2: NATIVE QI ACCOUNT (BIP-47 PAYMENT CODE + RECEIVE ADDRESS — hidden in pure Ledger mode) -->
+                        <div id="qiNativeAccountCard" class="wallet-card qi-wallet-card hud-box">
+                            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                            <div class="card-ambient-glow cyan-glow"></div>
+
+                            <div class="wallet-card-header">
+                                <div class="wallet-title-area">
+                                    <span class="wallet-badge derived-badge" id="qiAccountBadge" data-i18n="qiNativeBadge">Conta Qi Nativa (BIP-44 969' • BIP-47)</span>
+                                    <span class="tag-zone">Cyprus-1 UTXO • Protocolo L1 (Compatível Pelagus)</span>
+                                    <span class="tag-zone qi-app-ver-badge hidden" id="qiLedgerAppVersionTag">Quai Qi v—</span>
+                                </div>
+                                <div id="qiSlotSwitchGroup" class="button-group">
+                                    <button type="button" id="btnQiSlotMain" class="filter-btn active" data-i18n="mainWalletShort">Sem Passphrase</button>
+                                    <button type="button" id="btnQiSlotDerived" class="filter-btn" data-i18n="derivedWalletShort">Com Passphrase (25)</button>
+                                </div>
+                            </div>
+
+                            <!-- Payment Code (BIP-47) -->
+                            <div class="address-box">
+                                <span class="address-label" data-i18n="qiPaymentCodeLabel">Payment Code BIP-47 (Receber Qi do Pelagus):</span>
+                                <div class="address-content">
+                                    <code id="qiPaymentCodeText" class="address-code">—</code>
+                                    <div class="address-actions">
+                                        <button type="button" class="btn-icon-tiny copy-btn" data-target="qiPaymentCodeText" title="Copiar Payment Code" data-i18n-title="titleCopyPaymentCode">📋</button>
+                                        <button type="button" id="btnQrQiPaymentCode" class="btn-icon-tiny" title="QR Code">📱</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fresh Receive Qi Address -->
+                            <div class="address-box" style="margin-top: 10px;">
+                                <span class="address-label" data-i18n="qiReceiveAddrLabel">Endereço Qi (Conversão QUAI→Qi / Unwrap / Mineração):</span>
+                                <div class="address-content">
+                                    <code id="qiReceiveAddressText" class="address-code">—</code>
+                                    <div class="address-actions">
+                                        <button type="button" class="btn-icon-tiny copy-btn" data-target="qiReceiveAddressText" title="Copiar Endereço" data-i18n-title="titleCopyAddress">📋</button>
+                                        <button type="button" id="btnQrQiAddress" class="btn-icon-tiny" title="QR Code">📱</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- UTXO Denominations & Lockup Status -->
+                            <div id="qiDenominationsBox" class="qi-denominations-box hidden">
+                                <div class="qi-denom-header">
+                                    <span class="address-label" data-i18n="qiDenominationsLabel">Notas UTXO por Denominação:</span>
+                                    <small id="qiLockupStatusText" class="qi-lockup-hint hidden"></small>
+                                </div>
+                                <div id="qiLockupProgressWrap" class="qi-lockup-progress-wrap hidden">
+                                    <div class="qi-lockup-progress-head">
+                                        <span data-i18n="qiLockupProgressLabel">Desbloqueio Estimado (~14 dias / 241.920 blocos):</span>
+                                        <strong id="qiLockupProgressPct">0%</strong>
+                                    </div>
+                                    <div class="qi-lockup-progress-bar">
+                                        <div id="qiLockupProgressFill" class="qi-lockup-progress-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div id="qiDenomChips" class="qi-denom-chips"></div>
+                            </div>
+
+                            <!-- Open Payment Channel (Manual BIP-47) -->
+                            <div class="qi-channel-row">
+                                <div class="input-with-button">
+                                    <input type="text" id="qiOpenChannelInput" class="form-control" placeholder="Abrir canal BIP-47 (PM8T...)" data-i18n="placeholderOpenChannel" spellcheck="false">
+                                    <button type="button" id="btnQiOpenChannel" class="btn btn-secondary btn-xs" data-i18n="btnOpenChannel">Abrir Canal</button>
+                                </div>
+                                <div class="qi-channel-meta" style="flex-wrap: wrap; gap: 8px;">
+                                    <span>📡 <span data-i18n="qiChannelsLabel">Canais abertos (Mailbox):</span> <strong id="qiChannelsCount">0</strong></span>
+                                    <button type="button" id="btnScanLedgerBip47" class="btn btn-qi btn-xs hidden" data-i18n="btnScanLedgerBip47">📡 Escanear Canais BIP-47 na Ledger</button>
+                                    <button type="button" id="btnLinkLedgerQiDerivedInline" class="btn btn-outline btn-xs hidden" data-i18n="btnLinkLedgerQiDerived">🔐 Ler Qi Passphrase (PIN 2 — 25ª palavra)</button>
+                                    <button type="button" id="btnUpgradeQuaiQiCard" class="btn btn-secondary btn-xs hidden" data-i18n="btnUpgradeQuaiQi">⬆️ Atualizar App "Quai Qi" (SCP)</button>
+                                    <button type="button" id="btnUnlinkLedgerQi" class="btn btn-ghost btn-xs text-danger hidden" data-i18n="btnUnlinkLedgerQi">Desvincular Qi da Ledger</button>
+                                    <button type="button" id="btnRemoveCompanionQi" class="btn btn-ghost btn-xs text-danger hidden" data-i18n="btnRemoveCompanionQi">Remover Qi Complementar</button>
+                                </div>
+                                <div id="qiCardLedgerBanner" class="onekey-live-banner hidden" style="margin-top: 8px;">
+                                    <span class="pulse-dot"></span>
+                                    <span id="qiCardLedgerBannerText">Conectando à Ledger via WebHID...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OPTIONAL COLLAPSIBLE ADVANCED BLOCK FOR LEDGER USERS (NATIVE QI UTXO COMPANION) -->
+                    <details id="qiHardwareNoticeBox" class="qi-advanced-details hud-box hidden">
+                        <summary class="qi-advanced-summary">
+                            <span>⚙️ <strong data-i18n="qiAdvancedOptionalTitle">Avançado (Opcional): Ativar Qi Nativo UTXO / Payment Code BIP-47 (requer seed local)</strong></span>
+                            <span class="onekey-chip onekey-chip-gold" data-i18n="qiHwLimitChip">QI NATIVO UTXO = LIMITAÇÃO DO APP LEDGER</span>
+                        </summary>
+                        <div class="qi-advanced-body">
+                            <p class="onekey-banner-desc" data-i18n="qiHwLimitDesc">
+                                Sua Ledger já opera wQI (Wrapped Qi 1:1) 100% no chip seguro — receba, guarde e envie wQI usando PIN 1 / PIN 2 sem nenhuma seed no PC! Já o Qi nativo (UTXO / BIP-47) ainda não existe no app Quai da Ledger (mesma limitação da Pelagus): se precisar de Payment Code nativo, você pode opcionalmente ativar uma Carteira Qi Complementar abaixo.
+                            </p>
+                            <div class="qi-companion-banner-actions" style="margin-top: 12px;">
+                                <button type="button" id="btnOpenCompanionCreate" class="btn btn-outline btn-sm" data-i18n="btnCreateCompanionQi">🆕 Criar Carteira Qi</button>
+                                <button type="button" id="btnOpenCompanionImport" class="btn btn-ghost btn-sm" data-i18n="btnImportCompanionQi">♻️ Importar Seed Qi (Pelagus)</button>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- ACTIVE MULTI-BLOCK INTERVAL CONVERSIONS -->
+                    <div id="qiRunningIntervalsPanel" class="transactions-container hud-box hidden" style="margin-bottom: 18px;">
+                        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="transactions-header">
+                            <div class="tx-title-group">
+                                <h3 data-i18n="qiIntervalsPanelTitle">⏱️ Conversões em Lotes por Bloco (Multi-Bloco)</h3>
+                                <span class="tx-source-tag" data-i18n="qiIntervalsPanelTag">Estilo Pelagus • ~15 min / Prime Block</span>
+                            </div>
+                        </div>
+                        <div id="qiRunningIntervalsList" class="qi-intervals-list"></div>
+                    </div>
+
+                    <!-- RECENT QI ACTIVITY TABLE -->
+                    <div class="transactions-container hud-box">
+                        <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+                        <div class="transactions-header">
+                            <div class="tx-title-group">
+                                <h3 data-i18n="qiActivityTitle">Atividade Recente Qi (UTXO &amp; Conversões)</h3>
+                                <span class="tx-source-tag" data-i18n="qiActivityTag">Privado • Local + QuaiScan</span>
+                            </div>
+                            <button type="button" id="btnQiReconcileActivity" class="btn btn-secondary btn-xs" data-i18n="btnQiReconcileActivity">↻ Atualizar Status</button>
+                        </div>
+                        <div class="tx-table-wrapper">
+                            <table class="tx-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="thType">Tipo</th>
+                                        <th data-i18n="thHash">Hash / Bloco</th>
+                                        <th data-i18n="thAddress">Endereço</th>
+                                        <th data-i18n="thValue">Valor</th>
+                                        <th data-i18n="thDate">Data</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="qiActivityTableBody">
+                                    <tr>
+                                        <td colspan="5" class="empty-state" data-i18n="qiNoActivity">Nenhuma operação Qi registrada ainda. Clique em Sincronizar para buscar UTXOs.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div><!-- /#qiLedgerView -->
+
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div class="footer-info">
+                <div class="footer-logo-line">
+                    <img src="assets/quai-logo.svg" alt="Quai Logo" class="footer-mini-logo">
+                    <span>Quai Network Web Wallet</span>
+                </div>
+                <div class="footer-links">
+                    <span>EVM Sharded • Cyprus-1</span> • 
+                    <a href="https://quaiscan.io" target="_blank" rel="noopener">QuaiScan Explorer</a> •
+                    <a href="https://www.qu.ai" target="_blank" rel="noopener">qu.ai</a>
+                </div>
+            </div>
+            <div class="footer-security">
+                <span data-i18n="footerSecurity">🛡️ Criptografia AES-256-GCM local • PBKDF2 200k rounds</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MODALS -->
+    <!-- ============================================== -->
+
+    <!-- MODAL 1: SEND QUAI -->
+    <div id="sendModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalSendTitle">Enviar QUAI</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sendForm">
+                    <!-- Source Wallet -->
+                    <div class="form-group">
+                        <label data-i18n="labelSourceWallet">Carteira de Origem:</label>
+                        <select id="sendSourceSelect" class="form-select">
+                            <option value="main" data-i18n="optMainWallet">Carteira Principal (sem Passphrase)</option>
+                            <option value="derived" data-i18n="optDerivedWallet">Carteira com Passphrase (25 palavras)</option>
+                        </select>
+                        <small id="sourceBalanceHint" class="field-hint"><span data-i18n="availableBalanceLabel">Saldo disponível:</span> <span id="sourceBalanceVal">0</span> QUAI</small>
+                    </div>
+
+                    <!-- Destination Address -->
+                    <div class="form-group">
+                        <label data-i18n="labelDestAddress">Endereço de Destino (Cyprus-1):</label>
+                        <div class="input-with-button">
+                            <input type="text" id="sendDestInput" class="form-control" placeholder="0x..." required spellcheck="false">
+                            <button type="button" id="btnSetDerivedAsDest" class="btn btn-secondary btn-xs" title="Enviar para carteira com Passphrase (25 palavras)" data-i18n="btnSetDerived" data-i18n-title="titleSetDerived">Usar 25 Palavras</button>
+                        </div>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="form-group">
+                        <label data-i18n="labelAmount">Valor (QUAI):</label>
+                        <div class="input-with-button">
+                            <input type="text" id="sendAmountInput" name="quai_send_amount" class="form-control" placeholder="0.00" inputmode="decimal" autocomplete="off" data-lpignore="true" required>
+                            <button type="button" id="btnMaxAmount" class="btn btn-secondary btn-xs" data-i18n="btnMax">MÁX</button>
+                        </div>
+                        <div id="sendFeeEstimateBox" class="fee-estimate-box">
+                            <span><span data-i18n="estimatedFeeLabel">Taxa estimada (gas):</span> <strong id="estimatedFeeVal">...</strong> QUAI</span>
+                            <span><span data-i18n="maxSendableLabel">Máx. enviável:</span> <strong id="maxSendableVal">...</strong> QUAI</span>
+                        </div>
+                    </div>
+
+                    <!-- BIP-39 Passphrase (if sending from derived and not cached) -->
+                    <div id="sendBip39Group" class="form-group hidden">
+                        <label data-i18n="labelSendBip39">Senha BIP-39 (necessária para carteira com Passphrase - 25 palavras):</label>
+                        <input type="password" id="sendBip39Input" class="form-control" placeholder="Senha BIP-39" data-i18n="placeholderBip39">
+                    </div>
+
+                    <!-- Password (if locked) -->
+                    <div id="sendPasswordGroup" class="form-group hidden">
+                        <label data-i18n="labelSendPassword">Senha da Carteira (para assinar a transação):</label>
+                        <input type="password" id="sendPasswordInput" class="form-control" placeholder="Sua senha de criptografia" data-i18n="placeholderYourPassword">
+                    </div>
+
+                    <!-- OneKey Hardware Signing Notice (visible only in OneKey mode) -->
+                    <div id="onekeySendNotice" class="onekey-send-notice hidden">
+                        <div class="warning-alert">
+                            <span class="alert-icon">⚠️</span>
+                            <div>
+                                <strong data-i18n="onekeySignWarnTitle">Assinatura na OneKey Classic 1S — Chain ID 9 (TUBQ)</strong>
+                                <p data-i18n="onekeySignWarnDesc">O firmware atual da OneKey Classic 1S ainda identifica o Chain ID 9 como TUBQ (Ubiq) e precisa de atualização oficial da OneKey para suportar transações da Quai Network. A estrutura de assinatura e broadcast já está preparada para o futuro.</p>
+                            </div>
+                        </div>
+                        <p class="field-hint">
+                            <span data-i18n="onekeyPathLabel">Caminho BIP-44:</span> <code id="onekeySendPathText">m/44'/994'/0'/0/0</code> | Chain ID: <strong>9</strong>
+                        </p>
+                        <div class="form-group" style="margin-top: 10px; margin-bottom: 10px;">
+                            <label data-i18n="onekeyTransportLabel">Modo de Conexão:</label>
+                            <div class="radio-pills">
+                                <label class="radio-pill">
+                                    <input type="radio" name="onekeySendTransport" value="webusb" checked>
+                                    <span data-i18n="onekeyTransportWebUsb">🔌 USB Direto (WebUSB)</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="onekeySendTransport" value="ble">
+                                    <span data-i18n="onekeyTransportBle">📶 Bluetooth (BLE)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="onekey-checkbox-row" style="margin-top: 10px;">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="onekeyExperimentalSignCheck">
+                                <span data-i18n="onekeyExperimentalSignLabel">Testar / tentar assinatura experimental na OneKey Classic 1S (para firmware atualizado)</span>
+                            </label>
+                        </div>
+
+                        <!-- Live Signing Status, Error & Diagnostic Log -->
+                        <div id="onekeySendLiveBanner" class="onekey-live-banner hidden">
+                            <span class="pulse-dot"></span>
+                            <span id="onekeySendLiveBannerText">Aguardando OneKey Classic 1S...</span>
+                        </div>
+                        <div id="onekeySendErrorBox" class="onekey-error-box hidden">
+                            <span class="alert-icon">❌</span>
+                            <div id="onekeySendErrorText"></div>
+                        </div>
+                        <div id="onekeySendDiagWrapper" class="onekey-diag-wrapper hidden">
+                            <div class="onekey-diag-header">
+                                <span data-i18n="onekeyDiagTitle">Log de Conexão (USB / Bluetooth)</span>
+                                <button type="button" id="btnCopyOneKeySendLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
+                            </div>
+                            <pre id="onekeySendDiagLog" class="onekey-diag-log"></pre>
+                        </div>
+                    </div>
+
+                    <!-- OneKey Vault EIP-191 Signing Panel (visible when sending FROM OneKey Vault) -->
+                    <div id="vaultSendPanel" class="vault-send-panel hidden">
+                        <div class="vault-intro-box" style="margin-bottom: 10px;">
+                            <div class="onekey-badge-row">
+                                <span class="onekey-chip onekey-chip-emerald">🛡️ ASSINATURA ONEKEY CLASSIC 1S</span>
+                                <span class="onekey-chip">EIP-191 • GÁS PAGO PELO RELAYER</span>
+                            </div>
+                            <p class="onekey-intro-desc" data-i18n="vaultSendInfo">
+                                Ao enviar, conecte sua OneKey Classic 1S e confirme o texto com endereço de destino e valor no visor físico. A taxa de gás será paga pela Carteira Relayer (100% do saldo do Cofre pode ser enviado).
+                            </p>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label data-i18n="onekeyTransportLabel">Modo de Conexão:</label>
+                            <div class="radio-pills">
+                                <label class="radio-pill">
+                                    <input type="radio" name="vaultSendTransport" value="webusb" checked>
+                                    <span data-i18n="onekeyTransportWebUsb">🔌 USB Direto (WebUSB)</span>
+                                </label>
+                                <label class="radio-pill">
+                                    <input type="radio" name="vaultSendTransport" value="ble">
+                                    <span data-i18n="onekeyTransportBle">📶 Bluetooth (BLE)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="vaultSendLiveBanner" class="onekey-live-banner hidden">
+                            <span class="pulse-dot"></span>
+                            <span id="vaultSendLiveBannerText">Conectando à OneKey Classic 1S...</span>
+                        </div>
+                        <div id="vaultSendErrorBox" class="onekey-error-box hidden">
+                            <span class="alert-icon">❌</span>
+                            <div id="vaultSendErrorText"></div>
+                        </div>
+                        <div id="vaultSendDiagWrapper" class="onekey-diag-wrapper hidden">
+                            <div class="onekey-diag-header">
+                                <span data-i18n="onekeyDiagTitle">Log de Conexão (USB / Bluetooth)</span>
+                                <button type="button" id="btnCopyVaultSendLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
+                            </div>
+                            <pre id="vaultSendDiagLog" class="onekey-diag-log"></pre>
+                        </div>
+                    </div>
+
+                    <!-- Ledger Native Protobuf Signing Panel (visible in ledger mode) -->
+                    <div id="ledgerSendPanel" class="vault-send-panel hidden">
+                        <div class="ledger-intro-box" style="margin-bottom: 10px;">
+                            <div class="onekey-badge-row">
+                                <span class="onekey-chip onekey-chip-emerald">🔐 ASSINATURA NATIVA LEDGER (PROTOBUF)</span>
+                                <span class="onekey-chip onekey-chip-gold">CHAIN ID 9 • QUAI APP</span>
+                            </div>
+                            <p class="onekey-intro-desc" data-i18n="ledgerSendInfo">
+                                Conecte sua Ledger via USB, desbloqueie (usando o PIN da Passphrase se estiver enviando da carteira 25 palavras) e abra o aplicativo Quai. Ao clicar abaixo, confira os dados no visor da Ledger e aprove nos botões físicos.
+                            </p>
+                        </div>
+                        <p class="field-hint">
+                            <span data-i18n="onekeyPathLabel">Caminho BIP-44:</span> <code id="ledgerSendPathText">m/44'/994'/0'/0/0</code> | Chain ID: <strong>9</strong>
+                        </p>
+                        <div id="ledgerSendLiveBanner" class="onekey-live-banner hidden">
+                            <span class="pulse-dot"></span>
+                            <span id="ledgerSendLiveBannerText">Conectando à Ledger via WebHID...</span>
+                        </div>
+                        <div id="ledgerSendErrorBox" class="onekey-error-box hidden">
+                            <span class="alert-icon">❌</span>
+                            <div id="ledgerSendErrorText"></div>
+                        </div>
+                        <div id="ledgerSendDiagWrapper" class="onekey-diag-wrapper hidden">
+                            <div class="onekey-diag-header">
+                                <span data-i18n="ledgerDiagTitle">Log de Conexão (Ledger WebHID / SCP)</span>
+                                <button type="button" id="btnCopyLedgerSendLog" class="btn btn-secondary btn-xs" data-i18n="btnCopyLog">Copiar Log</button>
+                            </div>
+                            <pre id="ledgerSendDiagLog" class="onekey-diag-log"></pre>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                        <button type="submit" id="btnConfirmSend" class="btn btn-primary btn-glow">
+                            <span class="btn-text" data-i18n="btnBroadcast">Transmitir Transação</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: UNLOCK WALLET -->
+    <div id="unlockModal" class="modal-overlay hidden">
+        <div class="modal-card modal-sm hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalUnlockTitle">Desbloquear Carteira</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" data-i18n="modalUnlockDesc">Digite a senha da sua carteira para carregar a chave em sessão.</p>
+                <div class="form-group">
+                    <input type="password" id="unlockPasswordInput" class="form-control" placeholder="Senha da carteira" data-i18n="placeholderWalletPassword" autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="unlockBip39Input" class="form-control" placeholder="Passphrase 25 palavras (opcional)" data-i18n="placeholderBip39Unlock">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                    <button type="button" id="btnExecuteUnlock" class="btn btn-primary btn-glow" data-i18n="btnUnlock">Desbloquear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: QR CODE -->
+    <div id="qrModal" class="modal-overlay hidden">
+        <div class="modal-card modal-sm text-center hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 id="qrModalTitle" data-i18n="modalQrTitle">Receber QUAI</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-canvas-wrapper">
+                    <canvas id="qrCanvas" width="220" height="220"></canvas>
+                </div>
+                <p id="qrAddressDisplay" class="address-mono-break">0x...</p>
+                <button id="btnCopyFromQr" class="btn btn-secondary btn-block" data-i18n="btnCopyAddress">Copiar Endereço</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: NEW SEED GENERATED BACKUP ALERT -->
+    <div id="seedBackupModal" class="modal-overlay hidden">
+        <div class="modal-card modal-lg hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 class="danger-title" data-i18n="modalSeedTitle">⚠️ Guarde sua Frase Semente!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="danger-alert-box">
+                    <p data-i18n="seedWarningText"><strong>ATENÇÃO:</strong> Esta é a sua frase semente de recuperação. Anote-a em papel e guarde em local seguro e offline. Se você perder esta frase e sua senha, seus fundos serão <strong>perdidos para sempre</strong>!</p>
+                </div>
+                <div id="seedWordsContainer" class="seed-grid">
+                    <!-- Word pills populated by JS -->
+                </div>
+                <div class="seed-copy-row">
+                    <button id="btnCopyGeneratedSeed" class="btn btn-secondary" data-i18n="btnCopySeed">Copiar Frase Semente</button>
+                </div>
+                <div class="modal-actions">
+                    <button id="btnConfirmSeedSaved" class="btn btn-primary btn-glow btn-block" data-i18n="btnSeedSavedConfirm">
+                        Já anotei minha frase semente com segurança
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: SETTINGS & REVEAL SEED -->
+    <div id="settingsModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="settingsTitle">Configurações & Segurança</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <h4 data-i18n="networkDetailsTitle">Rede Quai Network</h4>
+                    <p class="field-hint">
+                        <span data-i18n="zoneLabel">Zona:</span> <strong>Cyprus-1</strong> |
+                        RPC: <code id="settingsRpcUrl">https://rpc.quai.network</code> |
+                        Auto-lock: <strong id="settingsAutoLock">15m</strong> |
+                        Cipher: <code id="settingsCipherAlgo">aes-256-gcm</code>
+                    </p>
+                </div>
+
+                <div id="onekeySettingsGroup" class="settings-group hidden">
+                    <h4 data-i18n="onekeySettingsTitle">Carteira Física OneKey</h4>
+                    <p class="field-hint">
+                        <span data-i18n="onekeyDeviceLabel">Dispositivo:</span> <strong id="settingsHwDevice">OneKey Classic 1S</strong> |
+                        Firmware: <code id="settingsHwFw">-</code>
+                    </p>
+                    <p class="field-hint">
+                        <span data-i18n="onekeyMainPathLabel">Caminho Principal:</span> <code id="settingsHwMainPath">-</code><br>
+                        <span data-i18n="onekeyDerivedPathLabel">Caminho Passphrase:</span> <code id="settingsHwDerivedPath">-</code>
+                    </p>
+                    <p class="field-hint" data-i18n="onekeySettingsKeySafe">🛡️ Suas chaves privadas nunca são armazenadas neste computador — permanecem protegidas dentro do chip seguro da OneKey.</p>
+                    <div style="margin-top: 10px;">
+                        <button type="button" id="btnSettingsSyncOneKeyPassphrase" class="btn btn-secondary btn-sm" data-i18n="btnSyncOneKeyPassphrase">🔑 Conectar / Atualizar Passphrase na OneKey</button>
+                    </div>
+                </div>
+
+                <div id="softwareBackupSeedGroup" class="settings-group">
+                    <h4 data-i18n="backupSeedTitle">Visualizar Frase Semente (Backup)</h4>
+                    <p class="field-hint" data-i18n="backupSeedDesc">Requer a senha de criptografia da carteira.</p>
+                    <div class="input-with-button">
+                        <input type="password" id="revealPasswordInput" class="form-control" placeholder="Senha da carteira" data-i18n="placeholderWalletPassword">
+                        <button id="btnRevealSeed" class="btn btn-secondary" data-i18n="btnReveal">Revelar</button>
+                    </div>
+                    <div id="revealedSeedArea" class="revealed-seed-box hidden">
+                        <p class="seed-text" id="revealedSeedText"></p>
+                    </div>
+                </div>
+
+                <div class="settings-group danger-zone">
+                    <h4 class="text-danger" data-i18n="dangerZoneTitle">Zona de Perigo</h4>
+                    <p id="settingsDangerZoneDesc" class="field-hint" data-i18n="dangerZoneDesc">Remove os dados salvos da carteira neste servidor (.env). Certifique-se de ter sua frase semente guardada!</p>
+                    <button id="btnResetWallet" class="btn btn-danger btn-sm" data-i18n="btnResetWallet">Excluir Dados da Carteira</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: ONEKEY BLIND PIN MATRIX (3x3) -->
+    <div id="onekeyPinModal" class="modal-overlay hidden">
+        <div class="modal-card modal-sm hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalOneKeyPinTitle">🔐 PIN da OneKey Classic 1S</h3>
+                <button type="button" id="btnOneKeyPinClose" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <p class="modal-desc" data-i18n="modalOneKeyPinDesc">
+                    Olhe a matriz de números exibida na tela da sua OneKey Classic 1S e clique nas posições correspondentes abaixo (ou use as teclas numéricas 0–9).
+                </p>
+
+                <div class="onekey-pin-display" id="onekeyPinDisplay">
+                    <span id="onekeyPinDots" class="pin-dots"></span>
+                    <button type="button" id="btnOneKeyPinBackspace" class="btn-icon-tiny" title="Apagar" data-i18n-title="titlePinBackspace">⌫</button>
+                </div>
+
+                <!-- Blind PIN Matrix (10 positions matching 0-9 without showing numbers) -->
+                <div class="onekey-pin-grid" id="onekeyPinGrid">
+                    <button type="button" class="pin-key-btn" data-pin-pos="7">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="8">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="9">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="4">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="5">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="6">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="1">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="2">●</button>
+                    <button type="button" class="pin-key-btn" data-pin-pos="3">●</button>
+                    <button type="button" class="pin-key-btn pin-key-zero" data-pin-pos="0">●</button>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btnOneKeyPinClear" class="btn btn-secondary btn-sm" data-i18n="btnClearPin">Limpar</button>
+                    <button type="button" id="btnOneKeyPinCancel" class="btn btn-ghost btn-sm" data-i18n="btnCancel">Cancelar</button>
+                    <button type="button" id="btnOneKeyPinConfirm" class="btn btn-primary btn-glow btn-sm" data-i18n="btnConfirmPin">Confirmar PIN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 7: ONEKEY WEB PASSPHRASE INPUT + CONFIRM ON DEVICE -->
+    <div id="onekeyPassphraseModal" class="modal-overlay hidden">
+        <div class="modal-card modal-sm hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalOneKeyPassTitle">🔑 Passphrase (25ª Palavra)</h3>
+                <button type="button" id="btnOneKeyPassClose" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" data-i18n="modalOneKeyPassDesc">
+                    Digite a Passphrase (25ª palavra) aqui na Web e clique em Enviar. Em seguida, confirme a Passphrase diretamente na tela da sua carteira física OneKey Classic 1S.
+                </p>
+                <div class="form-group">
+                    <label data-i18n="labelOneKeyPassInput">Passphrase BIP-39 (sensível a maiúsculas/minúsculas):</label>
+                    <div class="input-with-button">
+                        <input type="password" id="onekeyWebPassphraseInput" class="form-control" placeholder="Digite sua Passphrase (25ª palavra)" data-i18n="placeholderOneKeyPass" autocomplete="off">
+                        <button type="button" id="btnToggleOneKeyPassVis" class="btn btn-secondary btn-xs" title="Mostrar/Ocultar">👁️</button>
+                    </div>
+                </div>
+                <div class="info-alert" style="margin-top: 10px;">
+                    <span class="alert-icon">📟</span>
+                    <span data-i18n="onekeyPassDeviceTip">Após enviar, olhe a tela da sua OneKey Classic 1S e pressione o botão de confirmação físico.</span>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btnOneKeyPassSkip" class="btn btn-ghost btn-sm" data-i18n="btnSkipPassphrase">Pular (Só Principal)</button>
+                    <button type="button" id="btnOneKeyPassConfirm" class="btn btn-primary btn-glow btn-sm" data-i18n="btnSendPassToOneKey">Enviar p/ OneKey ➔</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 8: SEND QI (BIP-47 PAYMENT CODE) -->
+    <div id="qiSendModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalQiSendTitle">◈ Enviar Qi (BIP-47 Payment Code)</h3>
+                <button type="button" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="qiSendForm">
+                    <div class="info-alert" style="margin-bottom: 14px;">
+                        <span class="alert-icon">◈</span>
+                        <span data-i18n="qiSendPrivacyNote">Transferências Qi usam Payment Codes BIP-47 e assinaturas Schnorr/MuSig2 para privacidade estilo dinheiro físico (100% compatível com Pelagus).</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelQiRecipient">Payment Code BIP-47 do Destinatário (PM8T...):</label>
+                        <input type="text" id="qiSendReceiverInput" class="form-control" placeholder="PM8TJ..." required spellcheck="false">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelQiAmount">Valor (Qi):</label>
+                        <div class="input-with-button">
+                            <input type="text" id="qiSendAmountInput" name="qi_send_amount" class="form-control" placeholder="0.000" inputmode="decimal" autocomplete="off" data-lpignore="true" required>
+                            <button type="button" id="btnQiSendMax" class="btn btn-secondary btn-xs" data-i18n="btnMax">MÁX</button>
+                        </div>
+                        <small class="field-hint"><span data-i18n="availableBalanceLabel">Saldo disponível:</span> <strong id="qiSendAvailableHint">0</strong> Qi</small>
+                    </div>
+
+                    <div class="onekey-checkbox-row" style="margin: 10px 0 14px 0;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="qiSendNotifyMailboxCheck" checked>
+                            <span data-i18n="qiNotifyMailboxLabel">Notificar destinatário no Contrato Mailbox Pelagus (1ª vez — permite descoberta automática)</span>
+                        </label>
+                    </div>
+
+                    <div id="qiSendPasswordGroup" class="form-group hidden">
+                        <label data-i18n="labelQiUnlockPassword">Senha de criptografia (para assinar Qi):</label>
+                        <input type="password" id="qiSendPasswordInput" class="form-control" placeholder="Sua senha de criptografia" data-i18n="placeholderYourPassword">
+                    </div>
+
+                    <div id="qiSendBip39Group" class="form-group hidden">
+                        <label data-i18n="labelSendBip39">Senha BIP-39 (necessária para carteira com Passphrase - 25 palavras):</label>
+                        <input type="password" id="qiSendBip39Input" class="form-control" placeholder="Senha BIP-39" data-i18n="placeholderBip39">
+                    </div>
+
+                    <div id="qiSendLedgerBanner" class="onekey-live-banner hidden">
+                        <span class="pulse-dot"></span>
+                        <span id="qiSendLedgerBannerText">Conectando à Ledger via WebHID...</span>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                        <button type="submit" id="btnConfirmQiSend" class="btn btn-qi">
+                            <span class="btn-text" data-i18n="btnSendQiConfirm">Enviar Qi</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 9: CONVERT QUAI <-> QI (PELAGUS PROTOCOL CONVERSION) -->
+    <div id="qiConvertModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalQiConvertTitle">⇄ Converter QUAI ⇄ Qi (Protocolo Nativo)</h3>
+                <button type="button" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="qiConvertForm">
+                    <div class="qi-convert-dir-bar">
+                        <div class="qi-convert-pill" id="qiConvertFromPill">QUAI</div>
+                        <button type="button" id="btnFlipConvertDir" class="btn btn-outline btn-xs" title="Inverter direção" data-i18n="btnFlipDir">⇅ Inverter</button>
+                        <div class="qi-convert-pill qi-convert-pill-to" id="qiConvertToPill">Qi</div>
+                    </div>
+
+                    <div class="form-group" id="qiConvertQuaiSourceGroup">
+                        <label data-i18n="labelConvertQuaiAccount">Conta QUAI (Origem/Destino):</label>
+                        <select id="qiConvertQuaiSourceSelect" class="form-select">
+                            <option value="main" data-i18n="optMainWallet">Carteira Principal (sem Passphrase)</option>
+                            <option value="derived" data-i18n="optDerivedWallet">Carteira com Passphrase (25 palavras)</option>
+                        </select>
+                        <small id="qiConvertBalanceHint" class="field-hint qi-avail-bal-hint"><span data-i18n="availableBalanceLabel">Saldo disponível:</span> <strong id="qiConvertBalanceVal">0</strong> <strong id="qiConvertBalanceAsset">QUAI</strong></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="qiConvertDestLabel" data-i18n="labelConvertCustomDest">Endereço de Destino (deixe vazio para usar sua própria carteira):</label>
+                        <input type="text" id="qiConvertDestInput" name="qi_convert_dest" class="form-control" placeholder="0x00... (opcional — usa sua carteira)" data-i18n="placeholderOptionalOwnAddr" autocomplete="off" spellcheck="false">
+                        <small id="qiConvertDestResolvedHint" class="field-hint"></small>
+                    </div>
+
+                    <div id="qiConvertSlotWarnBox" class="warning-alert hidden" style="margin: 0 0 12px 0;">
+                        <span class="alert-icon">🔀</span>
+                        <div>
+                            <strong id="qiConvertSlotWarnTitle"></strong>
+                            <p id="qiConvertSlotWarnText"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="qiConvertAmountLabel" data-i18n="labelConvertAmount">Valor para Converter:</label>
+                        <div class="input-with-button">
+                            <input type="text" id="qiConvertAmountInput" name="qi_convert_amount" class="form-control" placeholder="1.0" inputmode="decimal" autocomplete="off" data-lpignore="true" required>
+                            <button type="button" id="btnQiOptimalBatch" class="btn btn-qi btn-xs hidden" data-i18n="btnQiOptimalBatch">⚡ Lote Ideal</button>
+                            <button type="button" id="btnQiConvertMax" class="btn btn-secondary btn-xs" data-i18n="btnMax">MÁX</button>
+                        </div>
+                        <div id="qiConvertFeeEstimateBox" class="fee-estimate-box">
+                            <span><span data-i18n="qiEstimatedFeeLabel">Taxa estimada:</span> <strong id="qiConvertEstFeeVal">...</strong> <span id="qiConvertGasRatioWrap" class="hidden">(<strong id="qiConvertGasRatioVal">0%</strong>)</span></span>
+                            <span><span data-i18n="qiConvertMaxLabel">Máx. convertível:</span> <strong id="qiConvertMaxVal">...</strong></span>
+                        </div>
+                        <div id="qiConvertGasWarnBox" class="warning-alert hidden" style="margin-top: 8px;">
+                            <span class="alert-icon">⛽</span>
+                            <div>
+                                <strong id="qiConvertGasWarnTitle"></strong>
+                                <p id="qiConvertGasWarnText"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Pelagus Rate & Slippage Box -->
+                    <div class="qi-quote-box">
+                        <div class="qi-quote-row">
+                            <span data-i18n="qiRateLabel">Taxa atual do protocolo:</span>
+                            <strong id="qiConvertRateVal">...</strong>
+                        </div>
+                        <div class="qi-quote-row">
+                            <span data-i18n="qiExpectedOutLabel">Recebimento estimado:</span>
+                            <strong id="qiConvertExpectedVal" class="qi-balance-accent">...</strong>
+                        </div>
+                        <div class="qi-quote-row">
+                            <span data-i18n="qiMinReceivedLabel">Mínimo garantido (c/ slippage):</span>
+                            <strong id="qiConvertMinReceivedVal">...</strong>
+                        </div>
+                        <div class="qi-quote-row">
+                            <span data-i18n="qiExpectedSlipLabel">Slippage estimado:</span>
+                            <strong id="qiConvertSlippageVal">...</strong>
+                        </div>
+                    </div>
+
+                    <div id="qiConvertSlippageWarnBox" class="warning-alert hidden" style="margin: 10px 0;">
+                        <span class="alert-icon">⚠️</span>
+                        <div>
+                            <strong id="qiConvertSlippageWarnTitle"></strong>
+                            <p id="qiConvertSlippageWarnText"></p>
+                            <button type="button" id="btnQiFixSafeAmount" class="btn btn-secondary btn-xs hidden" style="margin-top: 6px;"></button>
+                        </div>
+                    </div>
+
+                    <div id="qiConvertLedgerAppHint" class="qi-ledger-app-hint hidden"></div>
+
+                    <!-- Max Slippage Selector (Pelagus style) -->
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label data-i18n="qiMaxSlippageLabel">Slippage Máximo Aceito (Basis Points):</label>
+                        <div class="radio-pills">
+                            <label class="radio-pill"><input type="radio" name="qiMaxSlippage" value="50"><span>0.5%</span></label>
+                            <label class="radio-pill"><input type="radio" name="qiMaxSlippage" value="100" checked><span>1%</span></label>
+                            <label class="radio-pill"><input type="radio" name="qiMaxSlippage" value="200"><span>2%</span></label>
+                            <label class="radio-pill"><input type="radio" name="qiMaxSlippage" value="500"><span>5%</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Block Interval Conversion (Pelagus-style Prime Block Splitting) -->
+                    <div id="qiIntervalBox" class="qi-interval-box">
+                        <label class="qi-interval-toggle-row">
+                            <input type="checkbox" id="chkQiIntervalEnabled">
+                            <span data-i18n="qiIntervalToggleLabel">⏱️ Conversão em Lotes por Blocos (Intervalos estilo Pelagus — ideal p/ valores grandes)</span>
+                        </label>
+                        <div id="qiIntervalFields" class="hidden" style="margin-top: 10px;">
+                            <div class="qi-interval-grid">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label data-i18n="qiIntervalTxCountLabel">Nº de Lotes (1–100):</label>
+                                    <div class="input-with-button">
+                                        <input type="number" id="qiIntervalTxCountInput" class="form-control" min="1" max="100" value="4">
+                                        <button type="button" id="btnQiCalcIntervalsMax" class="btn btn-secondary btn-xs" data-i18n="btnMax">MÁX</button>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label data-i18n="qiIntervalMinutesLabel">Intervalo (minutos):</label>
+                                    <input type="number" id="qiIntervalMinutesInput" class="form-control" min="1" max="120" value="15">
+                                </div>
+                            </div>
+                            <div id="qiIntervalSummaryBox" class="qi-interval-summary"></div>
+                            <small id="qiIntervalModeHint" class="field-hint" style="display:block; margin-top:6px;"></small>
+                        </div>
+                    </div>
+
+                    <div class="warning-alert" style="margin: 10px 0;">
+                        <span class="alert-icon">⏳</span>
+                        <div>
+                            <strong data-i18n="qiLockupTitle">Período de Lockup do Protocolo (~2 semanas)</strong>
+                            <p data-i18n="qiLockupDesc">Conversões nativas QUAI ⇄ Qi passam pelo pool do próximo Prime Block e ficam bloqueadas por ~2 semanas por segurança econômica da rede (igual na Pelagus). Para liquidez imediata, use wQI em DEXs.</p>
+                        </div>
+                    </div>
+
+                    <div id="qiConvertPasswordGroup" class="form-group hidden">
+                        <label data-i18n="labelQiUnlockPassword">Senha de criptografia (para assinar):</label>
+                        <input type="password" id="qiConvertPasswordInput" class="form-control" placeholder="Sua senha de criptografia" data-i18n="placeholderYourPassword">
+                    </div>
+
+                    <div id="qiConvertBip39Group" class="form-group hidden">
+                        <label data-i18n="labelSendBip39">Senha BIP-39 (necessária para carteira com Passphrase - 25 palavras):</label>
+                        <input type="password" id="qiConvertBip39Input" class="form-control" placeholder="Senha BIP-39" data-i18n="placeholderBip39">
+                    </div>
+
+                    <div id="qiConvertLedgerBanner" class="onekey-live-banner hidden">
+                        <span class="pulse-dot"></span>
+                        <span id="qiConvertLedgerBannerText">Conectando à Ledger via WebHID...</span>
+                    </div>
+                    <div id="qiConvertErrorBox" class="onekey-error-box hidden"></div>
+                    <div id="qiConvertUpgradeAction" class="hidden" style="margin: 8px 0;">
+                        <button type="button" id="btnUpgradeQuaiQiConvert" class="btn btn-qi btn-sm btn-block" data-i18n="btnUpgradeQuaiQi">⬆️ Atualizar App "Quai Qi" na Ledger (SCP)</button>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                        <button type="submit" id="btnConfirmQiConvert" class="btn btn-primary btn-glow">
+                            <span class="btn-text" data-i18n="btnConfirmConvert">Converter Agora</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 10: WRAP / UNWRAP wQI -->
+    <div id="qiWrapModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalQiWrapTitle">🎁 Wrapped Qi (wQI • 1:1)</h3>
+                <button type="button" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs-container" style="margin-bottom: 14px;">
+                    <button type="button" class="tab-btn active" id="tabBtnWrapQi" data-wrap-mode="wrap" data-i18n="tabWrapQi">Wrap (Qi ➔ wQI)</button>
+                    <button type="button" class="tab-btn" id="tabBtnUnwrapWqi" data-wrap-mode="unwrap" data-i18n="tabUnwrapWqi">Unwrap (wQI ➔ Qi)</button>
+                </div>
+
+                <form id="qiWrapForm">
+                    <div class="info-alert" style="margin-bottom: 12px;">
+                        <span class="alert-icon">🎁</span>
+                        <span id="qiWrapModeHint" data-i18n="qiWrapDesc">Wrap converte Qi nativo em wQI (QRC-20) para uso em DeFi/DEXs. Após confirmar, clique em Resgatar Depósito wQI na tela principal Qi.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelConvertQuaiAccount">Conta QUAI (Origem/Destino):</label>
+                        <select id="qiWrapQuaiSourceSelect" class="form-select">
+                            <option value="main" data-i18n="optMainWallet">Carteira Principal (sem Passphrase)</option>
+                            <option value="derived" data-i18n="optDerivedWallet">Carteira com Passphrase (25 palavras)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="qiWrapDestGroup">
+                        <label data-i18n="labelWrapDest">Endereço de Destino (opcional — usa sua carteira):</label>
+                        <input type="text" id="qiWrapDestInput" name="qi_wrap_dest" class="form-control" placeholder="0x00... (opcional)" data-i18n="placeholderOptionalOwnAddr" autocomplete="off" spellcheck="false">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="qiWrapAmountLabel" data-i18n="labelQiAmount">Valor (Qi):</label>
+                        <div class="input-with-button">
+                            <input type="text" id="qiWrapAmountInput" name="qi_wrap_amount" class="form-control" placeholder="1.0" inputmode="decimal" autocomplete="off" data-lpignore="true" required>
+                            <button type="button" id="btnQiWrapMax" class="btn btn-secondary btn-xs" data-i18n="btnMax">MÁX</button>
+                        </div>
+                        <small id="qiWrapBalanceHint" class="field-hint"><span data-i18n="availableBalanceLabel">Saldo disponível:</span> <strong id="qiWrapBalanceVal">0</strong> <span id="qiWrapBalanceAsset">Qi</span></small>
+                    </div>
+                    <div id="qiWrapLedgerAppHint" class="qi-ledger-app-hint hidden"></div>
+
+                    <div id="qiWrapPasswordGroup" class="form-group hidden">
+                        <label data-i18n="labelQiUnlockPassword">Senha de criptografia:</label>
+                        <input type="password" id="qiWrapPasswordInput" class="form-control" placeholder="Sua senha de criptografia" data-i18n="placeholderYourPassword">
+                    </div>
+
+                    <div id="qiWrapBip39Group" class="form-group hidden">
+                        <label data-i18n="labelSendBip39">Senha BIP-39 (25 palavras):</label>
+                        <input type="password" id="qiWrapBip39Input" class="form-control" placeholder="Senha BIP-39" data-i18n="placeholderBip39">
+                    </div>
+
+                    <div id="qiWrapLedgerBanner" class="onekey-live-banner hidden">
+                        <span class="pulse-dot"></span>
+                        <span id="qiWrapLedgerBannerText">Conectando à Ledger via WebHID...</span>
+                    </div>
+                    <div id="qiWrapErrorBox" class="onekey-error-box hidden"></div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                        <button type="submit" id="btnConfirmQiWrap" class="btn btn-qi">
+                            <span class="btn-text" data-i18n="btnExecuteWrap">Executar Wrap</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 11: COMPANION QI WALLET SETUP / UNLOCK (FOR LEDGER & ONEKEY) -->
+    <div id="qiCompanionModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 id="qiCompanionModalTitle" data-i18n="modalCompanionQiTitle">◈ Carteira Qi Complementar (Local AES-256-GCM)</h3>
+                <button type="button" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="qiCompanionForm">
+                    <div class="tabs-container" id="qiCompanionTabs" style="margin-bottom: 14px;">
+                        <button type="button" class="tab-btn active" id="tabCompanionCreate" data-comp-mode="create" data-i18n="tabCreate">Criar Nova Carteira</button>
+                        <button type="button" class="tab-btn" id="tabCompanionRestore" data-comp-mode="restore" data-i18n="tabRestore">Restaurar Carteira</button>
+                    </div>
+
+                    <div id="qiCompanionCreateFields">
+                        <div class="form-group">
+                            <label data-i18n="seedLengthLabel">Tamanho da Frase Semente:</label>
+                            <div class="radio-pills">
+                                <label class="radio-pill"><input type="radio" name="qiCompWordCount" value="12" checked><span data-i18n="words12">12 Palavras</span></label>
+                                <label class="radio-pill"><input type="radio" name="qiCompWordCount" value="24"><span data-i18n="words24">24 Palavras</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="qiCompanionRestoreFields" class="hidden">
+                        <div class="form-group">
+                            <label data-i18n="qiCompanionSeedLabel">Seed Qi (12 ou 24 palavras — ex.: Pelagus):</label>
+                            <textarea id="qiCompanionSeedInput" class="form-control" rows="3" placeholder="word1 word2 ..." data-i18n="placeholderSeed" spellcheck="false"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="bip39Label">Senha BIP-39 (Passphrase - 25 palavras):</label>
+                            <input type="password" id="qiCompanionBip39Input" class="form-control" placeholder="Opcional" data-i18n="placeholderBip39Optional">
+                        </div>
+                    </div>
+
+                    <div class="warning-alert" style="margin: 10px 0;">
+                        <span class="alert-icon">🛡️</span>
+                        <div>
+                            <strong data-i18n="qiCompanionSafeTitle">NUNCA digite a seed da sua Ledger/OneKey aqui!</strong>
+                            <p data-i18n="qiCompanionSafeDesc">Esta carteira Qi complementar usa uma seed separada (ou a seed de uma carteira Pelagus software) criptografada localmente em data/qi-companion.enc.json para operar Qi UTXO junto com sua Ledger.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="walletPasswordLabel">Crie uma Senha para Criptografar a Carteira:</label>
+                        <input type="password" id="qiCompanionPwdInput" class="form-control" placeholder="Senha forte (mín. 6 caracteres)" data-i18n="placeholderStrongPassword" required>
+                    </div>
+                    <div class="form-group" id="qiCompanionPwdConfirmGroup">
+                        <label data-i18n="confirmPasswordLabel">Confirme a Senha:</label>
+                        <input type="password" id="qiCompanionPwdConfirmInput" class="form-control" placeholder="Repita a senha" data-i18n="placeholderRepeatPassword">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                        <button type="submit" id="btnConfirmCompanionQi" class="btn btn-qi">
+                            <span class="btn-text" data-i18n="btnSaveCompanionQi">Ativar Carteira Qi</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 12: SEND WRAPPED QI (wQI QRC-20 — 100% LEDGER & SOFTWARE) -->
+    <div id="wqiSendModal" class="modal-overlay hidden">
+        <div class="modal-card hud-box">
+            <div class="hud-corners"><span></span><span></span><span></span><span></span></div>
+            <div class="modal-header">
+                <h3 data-i18n="modalWqiSendTitle">↗ Enviar Wrapped Qi (wQI • 1:1 Qi)</h3>
+                <button type="button" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="wqiSendForm">
+                    <div class="info-alert" style="margin-bottom: 14px;">
+                        <span class="alert-icon">🔐</span>
+                        <span data-i18n="wqiSendInfoNote">Envie wQI (QRC-20) para qualquer endereço QUAI (0x00...) na Cyprus-1. Em modo Ledger, a transação é assinada 100% nos botões físicos da Ledger (sem nenhuma seed no PC) e o gás é pago em QUAI.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelSourceWallet">Carteira de Origem:</label>
+                        <select id="wqiSendSourceSelect" class="form-select">
+                            <option value="main" data-i18n="optMainWallet">Carteira Principal (sem Passphrase)</option>
+                            <option value="derived" data-i18n="optDerivedWallet">Carteira com Passphrase (25 palavras)</option>
+                        </select>
+                        <small class="field-hint"><span data-i18n="availableBalanceLabel">Saldo disponível:</span> <strong id="wqiSendAvailableHint">0</strong> wQI</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelDestAddress">Endereço de Destino (Cyprus-1):</label>
+                        <div class="input-with-button">
+                            <input type="text" id="wqiSendDestInput" class="form-control" placeholder="0x00..." required spellcheck="false">
+                            <button type="button" id="btnWqiSetOtherOwn" class="btn btn-secondary btn-xs" data-i18n="btnSetDerived">Usar 25 Palavras</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="labelWqiAmount">Valor (wQI):</label>
+                        <div class="input-with-button">
+                            <input type="text" id="wqiSendAmountInput" name="wqi_send_amount" class="form-control" placeholder="0.00" inputmode="decimal" autocomplete="off" data-lpignore="true" required>
+                            <button type="button" id="btnWqiSendMax" class="btn btn-secondary btn-xs" data-i18n="btnMax">MÁX</button>
+                        </div>
+                    </div>
+
+                    <div id="wqiSendPasswordGroup" class="form-group hidden">
+                        <label data-i18n="labelSendPassword">Senha da Carteira (para assinar a transação):</label>
+                        <input type="password" id="wqiSendPasswordInput" class="form-control" placeholder="Sua senha de criptografia" data-i18n="placeholderYourPassword">
+                    </div>
+
+                    <div id="wqiSendBip39Group" class="form-group hidden">
+                        <label data-i18n="labelSendBip39">Senha BIP-39 (necessária para carteira com Passphrase - 25 palavras):</label>
+                        <input type="password" id="wqiSendBip39Input" class="form-control" placeholder="Senha BIP-39" data-i18n="placeholderBip39">
+                    </div>
+
+                    <div id="wqiSendLedgerBanner" class="onekey-live-banner hidden">
+                        <span class="pulse-dot"></span>
+                        <span id="wqiSendLedgerBannerText">Conectando à Ledger via WebHID...</span>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost modal-cancel-btn" data-i18n="btnCancel">Cancelar</button>
+                        <button type="submit" id="btnConfirmWqiSend" class="btn btn-qi">
+                            <span class="btn-text" data-i18n="btnSendWqiConfirm">Enviar wQI</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/qrcode.js"></script>
+    <script src="/onekey-protocol.js?v=8"></script>
+    <script src="/ledger-protocol.js?v=14"></script>
+    <script src="app.js?v=20"></script>
+    <script src="qi-ui.js?v=24"></script>
+    <script src="santa-climber.js?v=15"></script>
+</body>
+</html>

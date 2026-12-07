@@ -1,0 +1,24 @@
+# Environment & Wallet Secrets (NEVER commit .env or seed/wallet data)
+.env
+.env.*
+*.env
+data/
+wallet-data/
+*.pem
+*.key
+
+# Dependencies & Logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Ledger C Firmware Build & Speculos Artifacts (prebuilt APDUs live in public/ledger-apps/)
+ledger-app-qi/bin/
+ledger-app-qi/build/
+ledger-app-qi/debug/
+ledger-app-qi/dist/
+ledger-app-qi/speculos-output.json
+ledger-app-qi/*.gif
